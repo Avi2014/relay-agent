@@ -1,7 +1,6 @@
 """Fixed offline probe set. Report every miss and separate provider runs from local ones."""
 import argparse
 import json
-import os
 from math import ceil
 from pathlib import Path
 from statistics import median
@@ -59,11 +58,8 @@ if __name__ == "__main__":
     mode.add_argument("--live", action="store_true", help="Send 20 synthetic probes to Gemini")
     mode.add_argument("--challenge", action="store_true", help="Use separate offline cases")
     args = parser.parse_args()
-    if args.live and not os.getenv("GEMINI_API_KEY"):
-        from getpass import getpass
-        os.environ["GEMINI_API_KEY"] = getpass("Gemini key (hidden): ").strip()
-        if not os.environ["GEMINI_API_KEY"]:
-            parser.error("A Gemini key is required.")
+    if args.live and not p.configured():
+        p.prompt_key()
     probes = json.loads(Path("evaluation/challenge.json").read_text()) if args.challenge else PROBES
     result = evaluate(args.live, probes)
     name = "live" if args.live else "challenge-results" if args.challenge else "offline"

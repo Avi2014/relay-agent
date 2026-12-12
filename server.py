@@ -9,7 +9,7 @@ import traceback
 from urllib.parse import urlsplit
 
 from agent import ROLES
-from planner import MODEL
+from planner import MODEL, configured
 from sandbox.collections_app import dashboard, dial, LEDGER
 from store import Store, Stale
 
@@ -36,6 +36,8 @@ class Handler(BaseHTTPRequestHandler):
         path = urlsplit(self.path).path
         db = self.server.db
         if not write:
+            if path == "/favicon.ico":
+                return self.send(204, b"", "image/x-icon")
             if path in FILES:
                 name, mime = FILES[path]
                 return self.send(200, (STATIC / name).read_bytes(), mime)
@@ -97,7 +99,7 @@ def follow(db):
 
 
 if __name__ == "__main__":
-    enabled = os.getenv("RELAY_AI") == "gemini" and bool(os.getenv("GEMINI_API_KEY"))
+    enabled = os.getenv("RELAY_AI") == "gemini" and configured()
     db = Store(os.getenv("RELAY_DATA", ".data"), enabled)
     host = os.getenv("RELAY_HOST", "127.0.0.1")
     port = int(os.getenv("RELAY_PORT", "18875"))

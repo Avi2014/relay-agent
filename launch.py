@@ -2,6 +2,8 @@
 from pathlib import Path
 import os
 import runpy
+import argparse
+import planner
 from store import Store
 from agent import ROLES
 
@@ -24,5 +26,18 @@ def portal():
 
 
 if __name__ == "__main__":
+    args = argparse.ArgumentParser(description="Start Relay with private local role links.")
+    args.add_argument("--live", action="store_true", help="Check Gemini with one synthetic prompt first")
+    args.add_argument("--open", action="store_true", help="Open the role chooser in a browser")
+    options = args.parse_args()
+    if options.live:
+        print("One synthetic report will be sent to Gemini. Use a free-tier project and synthetic data only.")
+        if not planner.configured():
+            planner.prompt_key()
+        planner.verify_live()
+        os.environ["RELAY_AI"] = "gemini"
     portal()
+    if options.open:
+        import webbrowser
+        webbrowser.open((Path(os.getenv("RELAY_DATA", ".data")) / "open.html").resolve().as_uri())
     runpy.run_module("server", run_name="__main__")
