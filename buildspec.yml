@@ -1,0 +1,11 @@
+version: 0.2
+phases:
+  pre_build:
+    commands:
+      - docker version
+      - python3 -m unittest discover -v
+      - python3 evaluate.py
+      - python3 evaluate.py --challenge
+  build:
+    commands:
+      - python3 tools/check_container.py
