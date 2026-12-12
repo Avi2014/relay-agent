@@ -1,0 +1,211 @@
+{
+  "mode": "offline",
+  "total": 20,
+  "correct": 17,
+  "accuracy": 0.85,
+  "median_ms": 0.475,
+  "fallback_count": 0,
+  "reported_tokens": 0,
+  "rows": [
+    {
+      "report": "Dashboard has incorrect totals for our team",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 1.05,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Payments doubled on the statement",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.55,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Customers never receive the login code",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.53,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "My app freezes every morning",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.5,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Nothing happens when I press save",
+      "expected": "Bug",
+      "predicted": "Unclear",
+      "match": false,
+      "engine": "Local retrieval",
+      "ms": 0.55,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Build an export option for weekly data",
+      "expected": "New feature",
+      "predicted": "New feature",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.53,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "We want the ability to download invoices",
+      "expected": "New feature",
+      "predicted": "New feature",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.51,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Introduce a summary for each customer",
+      "expected": "New feature",
+      "predicted": "New feature",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.47,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Could we have a calendar?",
+      "expected": "New feature",
+      "predicted": "Unclear",
+      "match": false,
+      "engine": "Local retrieval",
+      "ms": 0.43,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Reduce the time spent on the existing queue",
+      "expected": "Enhancement",
+      "predicted": "Enhancement",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.45,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Improve our search filter",
+      "expected": "Enhancement",
+      "predicted": "Enhancement",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.43,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Make the current dashboard faster",
+      "expected": "Enhancement",
+      "predicted": "Bug",
+      "match": false,
+      "engine": "Local retrieval",
+      "ms": 0.42,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Please enhance performance of the existing view",
+      "expected": "Enhancement",
+      "predicted": "Enhancement",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.46,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Reset my account settings",
+      "expected": "Operations",
+      "predicted": "Operations",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.41,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Enable access for my team",
+      "expected": "Operations",
+      "predicted": "Operations",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.84,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Configure a role for analysts",
+      "expected": "Operations",
+      "predicted": "Operations",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.51,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Please help",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.48,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Something seems odd",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.38,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "The widget",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.39,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "I have a question",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.39,
+      "tokens": 0,
+      "warning": null
+    }
+  ]
+}
