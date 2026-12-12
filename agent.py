@@ -80,11 +80,18 @@ def investigate_case(c, root):
         hour = f["hour"]
         evidence = service.dial(region, hour)
         c["dialer"] = evidence
+        if evidence.get("conflict"):
+            classify(c, UNKNOWN, "No unique current calling policy.")
+            return escalation(c, "Obtain a single authoritative policy from operations. No change permitted.")
         rule = evidence["policy"]
         event(c, "Relay", "tool", f"{evidence['log']}. Config ends {evidence['configured_end']}:00. "
-              f"{rule['version']} permits 09:00–19:00 exclusive of the end. Previous v1 retired.")
+              f"{rule['version']} permits {rule['start']:02}:00–{rule['end']:02}:00 exclusive of the end. "
+              f"Retired versions ignored: {', '.join(evidence['ignored'])}.")
         if not rule["start"] <= hour < rule["end"] and not evidence["allowed"]:
-            finding = "Intentional restriction under sandbox OPS-7 v2. No code or policy change."
+            finding = f"Intentional restriction under sandbox {rule['version']}. No code or policy change."
+        elif not rule["start"] <= hour < rule["end"]:
+            classify(c, OPS, "Configuration permits calls outside policy.")
+            return escalation(c, "Configuration is too permissive. Request an authorized review.")
         elif not evidence["allowed"]:
             finding = "Branch configuration stops calls before the policy cutoff. Ask operations to review."
             classify(c, OPS, finding)
@@ -112,9 +119,17 @@ def investigate_case(c, root):
     escalation(c, review["finding"])
 
 
-def next_step(c, root, question=""):
+def next_step(c, root, advice=None):
+    advice = advice or {}
+    question = advice.get("question", "")
+    proposed = advice.get("missing")
     if c["route"] in ("collections", "dialer"):
         return investigate_case(c, root)
+    # A contextual question may reorder discovery, never bypass the evidence gate.
+    eligible = PRODUCT if c["label"] in (NEW, ENH) else ("context", "expected", "actual")
+    if (proposed in eligible and proposed not in c["facts"] and question.endswith("?")
+            and not any(e["text"] == question for e in c["events"])):
+        return clarify(c, proposed, question)
     if c["label"] in (NEW, ENH):
         missing = gap(c["facts"], PRODUCT)
         if missing:
@@ -160,7 +175,7 @@ def intake(c, who, text, prior, root, use_model=False):
             event(c, "Relay", "memory", f"Possible duplicate of #{match['id']}. Confirm before linking.")
         elif match["resolution"]:
             event(c, "Relay", "memory", f"Prior case #{match['id']}: {match['resolution']}. Recheck current facts.")
-    next_step(c, root, proposal["question"])
+    next_step(c, root, proposal)
     c["stats"].append(dict(engine=proposal["engine"], tokens=proposal["tokens"],
                            ms=round((time.perf_counter()-start)*1000)))
 
@@ -258,6 +273,9 @@ def apply(c, who, action, text, field, prior, root, use_model=False):
         else:
             escalation(c, "Post-merge tests failed. Sandbox quarantined.")
     elif action == "retry":
+        if c["review"]:
+            c.setdefault("previous_reviews", []).append(c["review"])
+        c.update(review=None, tickets=[])
         next_step(c, root)
     elif action == "reject":
         escalation(c, "Reviewer rejected the patch. " + text)

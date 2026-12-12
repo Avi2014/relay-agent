@@ -1,6 +1,7 @@
 """Single-node SQLite state store. CAS prevents stale approvals across browser tabs."""
 from contextlib import closing
 import json
+import os
 from pathlib import Path
 import secrets
 import sqlite3
@@ -96,6 +97,6 @@ class Store:
                 elif c["status"] != "Closed" and c["due"] <= time.time():
                     prompt = agent.QUESTIONS.get(c["pending"], c["status"])
                     agent.event(c, "Relay", "reminder", f"Follow-up for {c['owner']}: {prompt}")
-                    c["due"] = time.time() + float(agent.os.getenv("RELAY_REMIND_SECONDS", "86400"))
+                    c["due"] = time.time() + float(os.getenv("RELAY_REMIND_SECONDS", "86400"))
                 if n != len(c["events"]):
                     self.save(db, c, n)

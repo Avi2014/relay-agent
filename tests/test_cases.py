@@ -88,6 +88,12 @@ class Cases(unittest.TestCase):
         self.assertFalse(c["dialer"]["allowed"])
         self.assertFalse(c["review"])
 
+    def test_conflicting_policy_escalates(self):
+        with patch.object(agent.service, "POLICIES", [{"status":"current"}, {"status":"current"}]):
+            c = self.act("create", CALL + " North.")
+            self.assertTrue(c["dialer"]["conflict"])
+            self.assertEqual(c["status"], "Escalated")
+
     def test_config_and_unexplained_call(self):
         c = self.act("create", "Calls blocked at 6:30 PM in South")
         self.assertIn("configuration", c["reason"])
@@ -159,6 +165,17 @@ class Cases(unittest.TestCase):
             self.assertNotIn("problem", c["facts"])
             self.assertEqual(c["stats"][0]["tokens"], 23)
             self.assertEqual(self.act("reply", "North")["label"], "Operations")
+
+    def test_model_question_cannot_skip_gates_or_repeat(self):
+        self.db.use_model = True
+        suggestion = dict(label="Enhancement", reason="Improve an existing process", tool="product",
+                          facts={}, missing="users", question="Which team needs help?")
+        with patch.object(planner, "provider", return_value=(suggestion, 10)):
+            c = self.act("create", PRODUCT)
+            self.assertEqual(c["events"][-1]["text"], "Which team needs help?")
+            c = self.act("reply", "Support agents")
+            self.assertEqual(c["pending"], "problem")
+            self.assertIsNone(c["prd"])
 
     def test_timeout_and_invalid_model(self):
         self.db.use_model = True

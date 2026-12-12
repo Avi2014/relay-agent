@@ -56,8 +56,10 @@ def provider(history, facts, related):
               "Return one JSON object with label (one of Bug, New feature, Enhancement, Operations, "
               "Unclear), reason (one short evidence-based sentence), tool (collections, dialer, "
               "product or clarify), facts (object using only " + ", ".join(FIELDS) +
-              ", each value an exact quote from the newest user message), and question "
-              "(one contextual question about a missing fact). Never invent metrics, rules or approval.")
+              ", each value an exact quote from the newest user message), missing (one of the "
+              "same field names, or null) and question (one contextual question about that missing "
+              "fact). Product needs users, problem, scope, metric and dependency. Bugs need context, "
+              "actual and expected. Never invent metrics, rules or approval.")
     body = {"systemInstruction": {"parts": [{"text": policy}]},
             "contents": [{"role": "user", "parts": [{"text": json.dumps(
                 {"history": history[-8:], "known": facts, "related": related})}]}],
@@ -98,7 +100,8 @@ def plan(history, facts, related, corrections, use_model):
                 raise ValueError("Malformed response")
             quotes = {k: v for k, v in reply["facts"].items()
                       if k in FIELDS and isinstance(v, str) and v.strip() and v in line}
-            out.update(engine=MODEL, tokens=count, facts=quotes, question=reply["question"][:240])
+            out.update(engine=MODEL, tokens=count, facts=quotes, question=reply["question"][:240],
+                       missing=reply.get("missing") if reply.get("missing") in FIELDS else None)
             # A model may advise. It cannot suppress a recognized evidence check,
             # select a write action, or assert a duplicate without a stored match.
             if tool not in ("collections", "dialer") and reply["tool"] in ("product", "clarify"):
