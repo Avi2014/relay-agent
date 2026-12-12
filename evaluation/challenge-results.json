@@ -1,0 +1,264 @@
+{
+  "mode": "offline",
+  "total": 25,
+  "correct": 24,
+  "accuracy": 0.96,
+  "median_ms": 0.31,
+  "p95_ms": 0.71,
+  "fallback_count": 0,
+  "provider_rows": 0,
+  "provider_accuracy": null,
+  "reported_tokens": 0,
+  "rows": [
+    {
+      "report": "The preview is blank every time we refresh",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 2.15,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Agents see two copies of the same receipt",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.46,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Tapping confirm does nothing",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.31,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "On Android, exporting a PDF times out",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.31,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "The report used to load, now it won't open",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.35,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Can we get a weekly digest?",
+      "expected": "New feature",
+      "predicted": "New feature",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.31,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "We need a way to send reminders by SMS",
+      "expected": "New feature",
+      "predicted": "New feature",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.31,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Introduce a panel for upcoming callbacks",
+      "expected": "New feature",
+      "predicted": "New feature",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.31,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "We'd like a new field for customer language",
+      "expected": "New feature",
+      "predicted": "New feature",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.33,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Add an option to export collection totals",
+      "expected": "New feature",
+      "predicted": "New feature",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.71,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Speed up the current report download",
+      "expected": "Enhancement",
+      "predicted": "Enhancement",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.32,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Let us sort the existing call log by agent",
+      "expected": "Enhancement",
+      "predicted": "Bug",
+      "match": false,
+      "engine": "Local retrieval",
+      "ms": 0.53,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Make our daily summaries easier to read",
+      "expected": "Enhancement",
+      "predicted": "Enhancement",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.31,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Improve how the queue handles retries",
+      "expected": "Enhancement",
+      "predicted": "Enhancement",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.3,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Extend the current dashboard to cover weekends",
+      "expected": "Enhancement",
+      "predicted": "Enhancement",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.3,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Unlock my team account",
+      "expected": "Operations",
+      "predicted": "Operations",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.33,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Change branch opening hours in settings",
+      "expected": "Operations",
+      "predicted": "Operations",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.38,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Grant access to the finance group",
+      "expected": "Operations",
+      "predicted": "Operations",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.5,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Please configure an existing export permission",
+      "expected": "Operations",
+      "predicted": "Operations",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.32,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Remove my supervisor role",
+      "expected": "Operations",
+      "predicted": "Operations",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.29,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Do you know?",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.31,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "About yesterday",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.27,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Look into this",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.27,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Someone said there is an issue",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.29,
+      "tokens": 0,
+      "warning": null
+    },
+    {
+      "report": "Hello there",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "Local retrieval",
+      "ms": 0.26,
+      "tokens": 0,
+      "warning": null
+    }
+  ]
+}

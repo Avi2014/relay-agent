@@ -47,6 +47,35 @@ def rank(line, corrections):
     return (label if score >= .095 else UNKNOWN), round(score, 3)
 
 
+def intent(report, corrections):
+    """Give explicit evidence of failure or requested change priority over topic words."""
+    label, score = rank(report, corrections)
+    normalized = " ".join(report.casefold().split())
+    for corrected, example in corrections:
+        if normalized == " ".join(example.casefold().split()):
+            return corrected, "An engineer corrected this same report in a prior case."
+    signals = [
+        (BUG, r"\b(nothing happens|does nothing|unresponsive|no response|stopped working|"
+              r"won't (open|load|start)|times? out|two copies|no longer works|fail(?:s|ed|ing)?)\b",
+         "The report describes an action with a missing or unexpected result."),
+        (OPS, r"\b(grant|revoke|unlock|reset|configure|enable|disable|remove|change)\b.*"
+              r"\b(permissions?|accounts?|access|roles?|settings|hours)\b",
+         "The request concerns an existing account, policy or configuration."),
+        (ENH, r"\b(speed up|simplify|improve|extend|enhance|optimize|streamline)\b|"
+              r"\bmake\b.+\b(faster|clearer|simpler|easier|quicker|better)\b",
+         "The requester wants to change an existing capability or its performance."),
+        (NEW, r"\b(could|can|may) (we|i) (have|get|add)\b|\b(need|want) (a|an) (way|option|ability)\b|"
+              r"\b(add|introduce|build|create) (a |an |the )?(new |option|feature|ability|panel)\b",
+         "The request describes an additional capability."),
+    ]
+    for category, pattern, reason in signals:
+        if re.search(pattern, normalized):
+            return category, reason
+    if label == UNKNOWN:
+        return label, "The report does not yet identify a clear fault or requested change."
+    return label, f"Closest local example suggests {label.lower()} (similarity {score})."
+
+
 def provider(history, facts, related):
     """Send bounded synthetic context only when explicitly configured by the operator."""
     key = os.environ["GEMINI_API_KEY"]
@@ -76,23 +105,27 @@ def provider(history, facts, related):
 def plan(history, facts, related, corrections, use_model):
     line = history[-1]
     report = history[0]
-    label, score = rank(report, corrections)
-    text = (report + " " + line).lower()
+    label, reason = intent(report, corrections)
+    text = " ".join(history[-2:]).lower()
+    if len(history) > 2:
+        text = report.lower() + " " + text
     tool = "clarify"
     if re.search(r"\b(call|calls|calling|dialer|dial)\b", text) and re.search(
             r"\b(block\w*|not allow\w*|disallow\w*|after\s+\d{1,2}|prevent\w*|unable|cannot|can't|restricted)\b", text):
         tool = "dialer"
-    elif re.search(r"collection|settlement|ledger|payment total", text) and re.search(
-            r"wrong|incorrect|discrep|mismatch|different|not match|off\b|inaccurate|double|total", text):
+    elif re.search(r"\b(collections?|settlements?|ledger|payment totals?)\b", text) and re.search(
+            r"\b(wrong|incorrect|discrepanc\w*|mismatch\w*|different|not match\w*|"
+            r"don.t match|doesn.t match|inaccurate|double\w*|overstat\w*|understat\w*)\b|"
+            r"\b(totals?|numbers?|amounts?) (is |are |look )?off\b", text):
         tool = "collections"
     elif label in (NEW, ENH):
         tool = "product"
-    reason = f"Closest local example suggests {label.lower()} (similarity {score})."
     out = dict(label=label, tool=tool, reason=reason, facts={}, question="", tokens=0,
                engine="Local retrieval")
     if use_model:
         try:
             reply, count = provider(history, facts, related)
+            out["tokens"] = count
             if (reply["label"] not in EXAMPLES and reply["label"] != UNKNOWN) or (
                     reply["tool"] not in ("collections", "dialer", "product", "clarify")):
                 raise ValueError("Unsupported decision")
@@ -105,7 +138,8 @@ def plan(history, facts, related, corrections, use_model):
             # A model may advise. It cannot suppress a recognized evidence check,
             # select a write action, or assert a duplicate without a stored match.
             if tool not in ("collections", "dialer") and reply["tool"] in ("product", "clarify"):
-                out.update(label=reply["label"], reason=reply["reason"][:320], tool=reply["tool"])
+                out.update(label=reply["label"], reason=reply["reason"][:320],
+                           tool="product" if reply["label"] in (NEW, ENH) else "clarify")
             elif reply["label"] != label or reply["tool"] != tool:
                 out["warning"] = "Model route disagreed with evidence rules. Inspecting locally."
         except Exception as exc:

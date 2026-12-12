@@ -1,10 +1,13 @@
 {
   "mode": "offline",
   "total": 20,
-  "correct": 17,
-  "accuracy": 0.85,
+  "correct": 20,
+  "accuracy": 1.0,
   "median_ms": 0.475,
+  "p95_ms": 0.56,
   "fallback_count": 0,
+  "provider_rows": 0,
+  "provider_accuracy": null,
   "reported_tokens": 0,
   "rows": [
     {
@@ -13,7 +16,7 @@
       "predicted": "Bug",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 1.05,
+      "ms": 2.85,
       "tokens": 0,
       "warning": null
     },
@@ -23,7 +26,7 @@
       "predicted": "Bug",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.55,
+      "ms": 0.56,
       "tokens": 0,
       "warning": null
     },
@@ -33,7 +36,7 @@
       "predicted": "Bug",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.53,
+      "ms": 0.52,
       "tokens": 0,
       "warning": null
     },
@@ -43,17 +46,17 @@
       "predicted": "Bug",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.5,
+      "ms": 0.51,
       "tokens": 0,
       "warning": null
     },
     {
       "report": "Nothing happens when I press save",
       "expected": "Bug",
-      "predicted": "Unclear",
-      "match": false,
+      "predicted": "Bug",
+      "match": true,
       "engine": "Local retrieval",
-      "ms": 0.55,
+      "ms": 0.56,
       "tokens": 0,
       "warning": null
     },
@@ -63,7 +66,7 @@
       "predicted": "New feature",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.53,
+      "ms": 0.42,
       "tokens": 0,
       "warning": null
     },
@@ -83,17 +86,17 @@
       "predicted": "New feature",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.47,
+      "ms": 0.34,
       "tokens": 0,
       "warning": null
     },
     {
       "report": "Could we have a calendar?",
       "expected": "New feature",
-      "predicted": "Unclear",
-      "match": false,
+      "predicted": "New feature",
+      "match": true,
       "engine": "Local retrieval",
-      "ms": 0.43,
+      "ms": 0.33,
       "tokens": 0,
       "warning": null
     },
@@ -103,7 +106,7 @@
       "predicted": "Enhancement",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.45,
+      "ms": 0.33,
       "tokens": 0,
       "warning": null
     },
@@ -113,17 +116,17 @@
       "predicted": "Enhancement",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.43,
+      "ms": 0.38,
       "tokens": 0,
       "warning": null
     },
     {
       "report": "Make the current dashboard faster",
       "expected": "Enhancement",
-      "predicted": "Bug",
-      "match": false,
+      "predicted": "Enhancement",
+      "match": true,
       "engine": "Local retrieval",
-      "ms": 0.42,
+      "ms": 0.45,
       "tokens": 0,
       "warning": null
     },
@@ -133,7 +136,7 @@
       "predicted": "Enhancement",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.46,
+      "ms": 0.55,
       "tokens": 0,
       "warning": null
     },
@@ -143,7 +146,7 @@
       "predicted": "Operations",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.41,
+      "ms": 0.44,
       "tokens": 0,
       "warning": null
     },
@@ -153,7 +156,7 @@
       "predicted": "Operations",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.84,
+      "ms": 0.3,
       "tokens": 0,
       "warning": null
     },
@@ -163,7 +166,7 @@
       "predicted": "Operations",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.51,
+      "ms": 0.3,
       "tokens": 0,
       "warning": null
     },
@@ -173,7 +176,7 @@
       "predicted": "Unclear",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.48,
+      "ms": 0.42,
       "tokens": 0,
       "warning": null
     },
@@ -183,7 +186,7 @@
       "predicted": "Unclear",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.38,
+      "ms": 0.5,
       "tokens": 0,
       "warning": null
     },
@@ -193,7 +196,7 @@
       "predicted": "Unclear",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.39,
+      "ms": 0.52,
       "tokens": 0,
       "warning": null
     },
@@ -203,7 +206,7 @@
       "predicted": "Unclear",
       "match": true,
       "engine": "Local retrieval",
-      "ms": 0.39,
+      "ms": 0.55,
       "tokens": 0,
       "warning": null
     }
