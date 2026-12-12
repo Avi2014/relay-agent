@@ -33,7 +33,7 @@ flowchart TD
 
 **Rationale.** A reported failure is a hypothesis. The dialer may be enforcing an intentional restriction. The system must also handle weak intent signals without claiming high confidence.
 
-**Implementation.** The local classifier tokenizes examples, weights terms using inverse document frequency, then selects the example with highest cosine similarity. A score below 0.095 yields Unclear. Similarity is a ranking signal, with no probability interpretation. Engineer corrections enter subsequent retrieval. Gemini may suggest a classification on general reports. Recognized collection and dialer evidence checks retain precedence. No model output grants permissions.
+**Implementation.** Exact prior engineer corrections and explicit action or failure signals take precedence over topic similarity. The local classifier tokenizes examples, weights terms using inverse document frequency, then selects the example with highest cosine similarity. A score below 0.095 yields Unclear. Similarity is a ranking signal, with no probability interpretation. Engineer corrections enter subsequent retrieval. Gemini may suggest a classification on general reports. Recognized collection and dialer evidence checks retain precedence. No model output grants permissions.
 
 Reports with title similarity of at least 0.32 are eligible as related knowledge. The three closest matches carry prior resolution and PRD scope. An open match of at least 0.85 prompts for duplicate confirmation during discovery. A confirmed link tracks the parent until closure and then requests validation. Matching alone cannot close a case. Domain checks can still override a learned label.
 

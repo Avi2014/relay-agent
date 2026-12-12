@@ -29,6 +29,8 @@ Switching tabs does not implicitly approve or refresh anything. Use **Refresh** 
 
 ## Container option
 
+For a private one-off image test, follow the [AWS CodeBuild guide](docs/AWS.md). Use only the dedicated relay-codebuild.zip from the submission folder. With a local Docker daemon you can instead run `python tools/check_container.py`. This performs the same container smoke test without publishing any ports.
+
 With Docker and the Compose plugin available, run the following from the root. Stop the native server first if using the same port.
 
 ```sh
@@ -42,26 +44,21 @@ Use the local app link above with a printed key. The container publishes only on
 
 The default offline planner uses a small TF-IDF example index, context extraction, prior corrections and guarded tool selection. It does not call an external model. The five scenarios and all automated workflow tests run offline.
 
-To use optional Gemini assistance, supply a **free-tier project** key in the server process environment and opt in. Use a non-billed project and check quotas before running. For PowerShell 7, in a fresh terminal from the repository root, run the following.
+**Live verification** · Double-click `start-live.cmd` on Windows or run `python launch.py --live --open` in a private terminal. Enter a [Gemini key](https://ai.google.dev/gemini-api/docs/api-key) from an eligible free-tier project at the hidden prompt. The key stays in server memory. An existing `GEMINI_API_KEY` environment variable is also supported. The launcher sends one synthetic report and checks for a real provider response before it opens the role page. Stop an already running local server before launching another on the same port.
 
-```powershell
-$env:GEMINI_API_KEY = Read-Host 'Gemini key' -MaskInput
-$env:RELAY_AI = 'gemini'
-python launch.py
-```
+The default is `gemini-3.1-flash-lite`. [Google's availability notice](https://ai.google.dev/gemini-api/docs/deprecations) restricts the older 2.5 Flash-Lite to projects with prior usage. Choose a compatible model by setting `RELAY_MODEL`. The server sends up to eight recent case messages, known facts and related case summaries to Google's [generateContent API](https://ai.google.dev/api/generate-content). Review [Google's pricing and data-use table](https://ai.google.dev/gemini-api/docs/pricing) before enabling. The free tier can use submitted content for product improvement. Availability, quotas and account billing are external to Relay.
 
-`RELAY_MODEL` defaults to `gemini-2.5-flash-lite`. Override it with an available compatible model if needed. The server sends up to eight recent case messages, known facts and related case summaries to Google's [generateContent API](https://ai.google.dev/api/generate-content). Review [Google's pricing and data-use table](https://ai.google.dev/gemini-api/docs/pricing) before enabling. The free tier can use submitted content for product improvement. Availability, quotas and account billing are external to Relay.
-
-With no key the app stays local. A timeout, unsupported label or malformed response records a warning and falls back to the local planner. Check **Trace** for the actual last-turn engine. The integration was tested with simulated responses and failures. No live key was available for a provider run.
+The standard launcher runs locally by default. The live launcher stops if verification fails. A timeout, unsupported label or malformed response records a warning and falls back to the local planner. Check **Trace** for the actual last-turn engine. The integration was tested with simulated responses and failures. No live key was available for a provider run.
 
 ## Verification
 
 ```sh
 python -m unittest discover -v
 python evaluate.py
+python evaluate.py --challenge
 ```
 
-The first command exercises the actual Git and SQLite workflows in temporary directories. The second writes a labeled classification report to `evaluation/offline.json`. An optional `python evaluate.py --live` sends 20 synthetic reports using the environment key and writes a separate `evaluation/live.json`. Read the per-row engine and fallback fields before interpreting any live result.
+The first command exercises the actual Git and SQLite workflows in temporary directories. The second writes a labeled classification report to `evaluation/offline.json`. The third runs a separate 25-case set. An optional `python evaluate.py --live` sends 20 synthetic reports using a private prompt or environment key and writes a separate `evaluation/live.json`. Read the per-row engine and fallback fields before interpreting any live result.
 
 ## Submission contents
 

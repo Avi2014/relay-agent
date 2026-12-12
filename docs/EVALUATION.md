@@ -8,9 +8,10 @@
 
 | Check | Observation | Interpretation |
 | --- | --- | --- |
-| Workflow and integration tests | 16 passed, 0 failed in 10.560 s | Covers all five required scenarios and additional safeguards |
-| Offline intent probes | 17/20 correct, 85% | Small author-written probe set, five initial labels including Unclear |
-| Median offline planner latency | 0.475 ms | Planner call only, excludes HTTP, SQLite persistence and Git |
+| Workflow and integration tests | 21 passed, 0 failed in 6.943 s | Covers all five required scenarios and additional safeguards |
+| Offline intent probes | 20/20 after revision, 17/20 initially | The original set was used to guide improvements. See the [saved baseline](../evaluation/baseline.json) |
+| Additional probes | 24/25 correct, 96% | [Separate author-written set](../evaluation/challenge-results.json), frozen before revising the classifier |
+| Median offline planner latency | 0.475 ms median and 0.56 ms p95 | Original 20 probes. Planner call only, excludes HTTP, SQLite persistence and Git |
 | External inference | 0 reported tokens during offline probes | Offline mode issues no provider requests |
 | Browser run | Five scenarios, 17 captioned captures, no observed page errors | Separate role keys, real local server, temporary store, desktop Chrome and a 390 px width check |
 
@@ -20,13 +21,16 @@ The fixed probe set is small and shares vocabulary with the examples. It provide
 
 **Rationale.** A useful evaluation preserves mistakes and checks the available recovery path.
 
+The first three rows below are historical errors. Explicit action, failure and improvement patterns now resolve those cases. The last row shows a remaining error from the additional set.
+
 | Report | Expected | Observed | Recovery |
 | --- | --- | --- | --- |
 | Nothing happens when I press save | Bug | Unclear | Ask what failed and obtain expected behavior |
 | Could we have a calendar? | New feature | Unclear | Ask what capability is missing |
 | Make the current dashboard faster | Enhancement | Bug | Dev can correct the label and record a reason |
+| Let us sort the existing call log by agent | Enhancement | Bug | Ask Dev to correct the classification |
 
-The third miss illustrates that lexical overlap with a dashboard fault can outweigh improvement intent. Corrected examples are retrieved on future turns. The evaluation leaves the original example index unchanged.
+The remaining miss illustrates that lexical overlap with a call failure can outweigh improvement intent. Corrected examples are retrieved on future turns. The evaluation leaves the original example index unchanged.
 
 A separate browser run exposed a false dialer route for post-call note taking. The rule was narrowed and a regression test added. A simulated wrong provider response also attempts to route a calling restriction into a product request and invent evidence. The policy preserves the local evidence check, rejects unsupported quotes and logs the disagreement.
 
@@ -42,7 +46,7 @@ A separate browser run exposed a false dialer route for post-call note taking. T
 | Memory and reliability | Linked case validation, restart, reminder, stale revision, audit consistency, corrected example retrieval |
 | AI and transport | Timeout, malformed response, wrong route, non-repeating model question, missing API key for an authenticated HTTP request |
 
-For a live model comparison, run `python evaluate.py --live` with a free-tier project key. The output includes each engine, warning, token count, latency and prediction. Separate fallback rows before calculating provider-only accuracy. Do not attribute a fallback success to Gemini. No live score is reported here.
+For a live model comparison, run `python evaluate.py --live` with a free-tier project key. The output includes each engine, warning, token count, latency and prediction. The live report computes provider-only accuracy separately, returns null when there are no valid responses, and exits with an error if any probe fell back locally. Do not attribute a fallback success to Gemini. No live score is reported here.
 
 ## 4. Known limitations and unfinished work
 
@@ -51,7 +55,7 @@ For a live model comparison, run `python evaluate.py --live` with a free-tier pr
 - **Learning.** Prior cases and explicit corrections influence retrieval. Free-text feedback is stored without retraining. Existing documentation is represented by the sandbox policy and recorded PRDs. No general document ingestion, semantic search service, enterprise connector or model fine-tuning is included.
 - **Authority and delivery.** The role chooser is for one trusted local evaluator. Local keys have no expiry. This is not a public multi-tenant deployment. There is no SSO, external ticket tracker, hosted GitHub pull request, email delivery, production rollout or automatic verification of manually entered business outcomes.
 - **Reliability.** The SQLite writer is held during planner and Git calls. A crash can leave an orphaned sandbox directory because filesystem operations are outside the database transaction. The worker runs only while the server is active and catches up when restarted. The case list reads all snapshots. No load or retention testing was performed.
-- **Verification boundary.** Docker and a live Gemini key were unavailable. The native Python server, Git workflows, evaluation and Chrome walkthrough were exercised. The container build, live response quality, account quotas and provider latency remain unverified.
+- **Verification boundary.** Docker and a live Gemini key were unavailable. The native Python server, Git workflows, evaluation and Chrome walkthrough were exercised. The source ZIP and the restart probe passed locally against the native server. The [AWS build procedure](AWS.md) is ready. The container build, live response quality, account quotas and provider latency remain unverified.
 
 ## 5. Next experiments
 
