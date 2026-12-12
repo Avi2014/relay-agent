@@ -1,0 +1,58 @@
+# Evaluation and limitations
+
+## 1. What was measured
+
+**Rationale.** Classification and workflow correctness answer different questions. An intent label can be wrong even when the downstream policy safely recovers. A safe escalation can be the correct outcome.
+
+**Results.** These are local Windows results with no provider key. See [recorded tests](../evaluation/tests.txt) and [all labeled predictions](../evaluation/offline.json).
+
+| Check | Observation | Interpretation |
+| --- | --- | --- |
+| Workflow and integration tests | 16 passed, 0 failed in 10.560 s | Covers all five required scenarios and additional safeguards |
+| Offline intent probes | 17/20 correct, 85% | Small author-written probe set, five initial labels including Unclear |
+| Median offline planner latency | 0.475 ms | Planner call only, excludes HTTP, SQLite persistence and Git |
+| External inference | 0 reported tokens during offline probes | Offline mode issues no provider requests |
+| Browser run | Five scenarios, 17 captioned captures, no observed page errors | Separate role keys, real local server, temporary store, desktop Chrome and a 390 px width check |
+
+The fixed probe set is small and shares vocabulary with the examples. It provides a reproducible diagnostic and cannot establish production accuracy. Duplicate detection is evaluated separately because it depends on previous cases. A model score does not measure the quality of generated PRDs.
+
+## 2. Errors and recovery
+
+**Rationale.** A useful evaluation preserves mistakes and checks the available recovery path.
+
+| Report | Expected | Observed | Recovery |
+| --- | --- | --- | --- |
+| Nothing happens when I press save | Bug | Unclear | Ask what failed and obtain expected behavior |
+| Could we have a calendar? | New feature | Unclear | Ask what capability is missing |
+| Make the current dashboard faster | Enhancement | Bug | Dev can correct the label and record a reason |
+
+The third miss illustrates that lexical overlap with a dashboard fault can outweigh improvement intent. Corrected examples are retrieved on future turns. The evaluation leaves the original example index unchanged.
+
+A separate browser run exposed a false dialer route for post-call note taking. The rule was narrowed and a regression test added. A simulated wrong provider response also attempts to route a calling restriction into a product request and invent evidence. The policy preserves the local evidence check, rejects unsupported quotes and logs the disagreement.
+
+## 3. Test map
+
+| Capability | Verification |
+| --- | --- |
+| Bug evidence and review | North 650 vs 500, baseline failure, small Git diff, unauthorized merge rejected, permitted merge verified, reopen |
+| Product discovery | Unknown input, no guessed metric, full evidence in one reply, approval authorization, ticket dependencies and blockers |
+| Reclassification | 19:00 policy cutoff, early South cutoff, 11:00 unexplained denial, multiple current policy records |
+| Conflicting stakeholders | Original PRD preserved, proposer cannot accept, delivery suspended, revised draft requires approval |
+| Failed resolution | Actual assertions 900 vs 600 and 300 vs 600, restored working tree, no merge |
+| Memory and reliability | Linked case validation, restart, reminder, stale revision, audit consistency, corrected example retrieval |
+| AI and transport | Timeout, malformed response, wrong route, non-repeating model question, missing API key for an authenticated HTTP request |
+
+For a live model comparison, run `python evaluate.py --live` with a free-tier project key. The output includes each engine, warning, token count, latency and prediction. Separate fallback rows before calculating provider-only accuracy. Do not attribute a fallback success to Gemini. No live score is reported here.
+
+## 4. Known limitations and unfinished work
+
+- **Domain coverage.** Real investigations are limited to two synthetic services. Other issues gather context and escalate. The repair search is intentionally bounded. South requires payment-ID reconciliation. A North pass says nothing about South.
+- **Language understanding.** The offline engine uses lexical retrieval and heuristics. It may accept an incomplete contextual answer, miss negation, lose details in multi-topic input or repeat a question when evidence remains insufficient. A numbered target is not automatically a valid business metric. PRD fallback and alternative suggestions require review.
+- **Learning.** Prior cases and explicit corrections influence retrieval. Free-text feedback is stored without retraining. Existing documentation is represented by the sandbox policy and recorded PRDs. No general document ingestion, semantic search service, enterprise connector or model fine-tuning is included.
+- **Authority and delivery.** The role chooser is for one trusted local evaluator. Local keys have no expiry. This is not a public multi-tenant deployment. There is no SSO, external ticket tracker, hosted GitHub pull request, email delivery, production rollout or automatic verification of manually entered business outcomes.
+- **Reliability.** The SQLite writer is held during planner and Git calls. A crash can leave an orphaned sandbox directory because filesystem operations are outside the database transaction. The worker runs only while the server is active and catches up when restarted. The case list reads all snapshots. No load or retention testing was performed.
+- **Verification boundary.** Docker and a live Gemini key were unavailable. The native Python server, Git workflows, evaluation and Chrome walkthrough were exercised. The container build, live response quality, account quotas and provider latency remain unverified.
+
+## 5. Next experiments
+
+Use independently labeled paraphrases and multi-turn contradictions. Measure false merges, false duplicate links, unnecessary question count, escalation quality, time to verified closure, p95 latency and token consumption. Require zero unauthorized writes and zero merges with failing checks in the evaluation suite. For external use, introduce identity-scoped reads, a durable tool queue, protected execution workers and reviewed integration permissions first.
