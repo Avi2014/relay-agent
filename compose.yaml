@@ -1,0 +1,13 @@
+services:
+  relay:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      RELAY_AI: ${RELAY_AI:-local}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      RELAY_MODEL: ${RELAY_MODEL:-gemini-2.5-flash-lite}
+    volumes:
+      - relay-state:/data
+volumes:
+  relay-state:

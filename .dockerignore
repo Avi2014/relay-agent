@@ -1,0 +1,7 @@
+*
+!*.py
+!web/
+!web/**
+!sandbox/
+!sandbox/**
+**/__pycache__
