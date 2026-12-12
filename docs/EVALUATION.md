@@ -4,11 +4,12 @@
 
 **Rationale.** Classification and workflow correctness answer different questions. An intent label can be wrong even when the downstream policy safely recovers. A safe escalation can be the correct outcome.
 
-**Results.** These are local Windows results with no provider key. See [recorded tests](../evaluation/tests.txt) and [all labeled predictions](../evaluation/offline.json).
+**Results.** These are local Windows and Linux container results with no provider key. See [Windows tests](../evaluation/tests.txt), [container tests](../evaluation/docker.txt) and [all labeled predictions](../evaluation/offline.json).
 
 | Check | Observation | Interpretation |
 | --- | --- | --- |
 | Workflow and integration tests | 21 passed, 0 failed in 6.943 s | Covers all five required scenarios and additional safeguards |
+| Docker on Ubuntu WSL 2 | Same 21 tests passed in 3.285 s | Python 3.13.18, Git 2.47.3. The non-root application also passed an HTTP repair and restart check |
 | Offline intent probes | 20/20 after revision, 17/20 initially | The original set was used to guide improvements. See the [saved baseline](../evaluation/baseline.json) |
 | Additional probes | 24/25 correct, 96% | [Separate author-written set](../evaluation/challenge-results.json), frozen before revising the classifier |
 | Median offline planner latency | 0.475 ms median and 0.56 ms p95 | Original 20 probes. Planner call only, excludes HTTP, SQLite persistence and Git |
@@ -55,7 +56,7 @@ For a live model comparison, run `python evaluate.py --live` with a free-tier pr
 - **Learning.** Prior cases and explicit corrections influence retrieval. Free-text feedback is stored without retraining. Existing documentation is represented by the sandbox policy and recorded PRDs. No general document ingestion, semantic search service, enterprise connector or model fine-tuning is included.
 - **Authority and delivery.** The role chooser is for one trusted local evaluator. Local keys have no expiry. This is not a public multi-tenant deployment. There is no SSO, external ticket tracker, hosted GitHub pull request, email delivery, production rollout or automatic verification of manually entered business outcomes.
 - **Reliability.** The SQLite writer is held during planner and Git calls. A crash can leave an orphaned sandbox directory because filesystem operations are outside the database transaction. The worker runs only while the server is active and catches up when restarted. The case list reads all snapshots. No load or retention testing was performed.
-- **Verification boundary.** Docker and a live Gemini key were unavailable. The native Python server, Git workflows, evaluation and Chrome walkthrough were exercised. The source ZIP and the restart probe passed locally against the native server. The [AWS build procedure](AWS.md) is ready. The container build, live response quality, account quotas and provider latency remain unverified.
+- **Verification boundary.** Docker was verified locally from the dedicated source ZIP using a temporary WSL engine. In a container with external networking disabled, the requester received HTTP 403 for a merge, the engineer merged a reviewed repair and the server returned saved validation evidence after restart. This tests a restart of the same container. Compose deployment, [AWS CodeBuild](AWS.md), live Gemini response quality, account quotas and provider latency remain unverified.
 
 ## 5. Next experiments
 

@@ -1,4 +1,5 @@
 """One private, disposable image build. No AWS SDK, registry push or exposed port."""
+import argparse
 from pathlib import Path
 import subprocess
 import uuid
@@ -6,9 +7,10 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 # Read the access key inside the container. It never appears in the build logs.
 PROBE = """
-import json, sys, time, urllib.request, urllib.error
+import json, os, sys, time, urllib.request, urllib.error
 from pathlib import Path
 
+assert os.geteuid() != 0, 'Application must run as a non-root user'
 base = 'http://127.0.0.1:18875'
 for attempt in range(40):
     try:
@@ -52,13 +54,19 @@ def docker(*args, stdin=None):
     subprocess.run(["docker", *args], cwd=ROOT, input=stdin, text=True, check=True)
 
 
-def check():
+def check(build_network="default"):
     name = "relay-test-" + uuid.uuid4().hex[:12]
     image = name + ":local"
-    docker("build", "--tag", image, ".")
+    # Only the trusted build step needs package downloads. Runtime stays offline.
+    docker("build", "--network", build_network, "--tag", image, ".")
     try:
         docker("run", "--network", "none", "--name", name, "--detach", image)
         try:
+            # Keep the test package out of the deployable image.
+            docker("cp", "tests", name + ":/tmp/tests")
+            docker("exec", name, "python", "--version")
+            docker("exec", name, "git", "--version")
+            docker("exec", name, "python", "-m", "unittest", "discover", "-s", "/tmp/tests", "-v")
             docker("exec", "-i", name, "python", "-", "create", stdin=PROBE)
             docker("restart", "-t", "2", name)
             # The second probe must read the original case, never silently recreate it.
@@ -71,4 +79,7 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--build-network", choices=["default", "host"], default="default",
+                        help="Use host only for a trusted build on an engine without a bridge.")
+    check(parser.parse_args().build_network)

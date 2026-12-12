@@ -1,6 +1,6 @@
 # Verify Relay privately with AWS CodeBuild
 
-**Goal.** Build the Docker image once, run the tests, exercise a repair and verify persistence after a restart. This does not publish a website, push an image, or require a live AI key. You can do everything from the AWS console. Do not send anyone your AWS password, access keys or MFA codes.
+**Goal.** Optionally reproduce the [successful local Docker verification](../evaluation/docker.txt) on AWS. Build the Docker image once, run the tests, exercise a repair and verify persistence after a restart. This does not publish a website, push an image, or require a live AI key. You can do everything from the AWS console. Do not send anyone your AWS password, access keys or MFA codes.
 
 ## 1. Check eligibility first
 
@@ -38,7 +38,7 @@ The build role needs to read the source and write the logs. If denied, inspect t
 
 Choose **Create build project**, then **Start build** once. Wait for **Succeeded**. Download the build log from the private bucket's `logs` prefix and check for these results.
 
-- The 21-test suite completes with `OK`.
+- The same 21-test suite completes with `OK` on the build host and again inside the image.
 - Both offline reports run. The current expected results are 20/20 and 24/25.
 - The image builds, a requester merge is denied, an engineer merge passes and saved evidence survives a container restart.
 - The final success marker is `RELAY_CONTAINER_OK: health, authorization, Git repair and restart passed.`

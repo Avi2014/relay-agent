@@ -38,7 +38,9 @@ docker compose up --build -d
 docker compose exec relay cat /data/access.json
 ```
 
-Use the local app link above with a printed key. The container publishes only on loopback and persists the database, credentials and sandboxes in a named volume. `docker compose down` stops it. The Docker files were reviewed but the image was not built on the development host because Docker was unavailable.
+Use the local app link above with a printed key. Compose publishes only on loopback and persists the database, credentials and sandboxes in a named volume. `docker compose down` stops it.
+
+**Verified locally on WSL 2.** The Docker image built from the 21-file source ZIP passed all 21 tests, plus a live HTTP check of role permissions, Git repair and persistence after restart. [View the Docker test output](evaluation/docker.txt). The temporary builder lacked a network bridge, so the trusted build used `python3 tools/check_container.py --build-network host` to download packages. The running container used no external network. Compose and hosted AWS builds were not exercised.
 
 ## AI modes
 
