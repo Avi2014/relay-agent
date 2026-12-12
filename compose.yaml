@@ -2,7 +2,7 @@ services:
   relay:
     build: .
     ports:
-      - "127.0.0.1:8765:8765"
+      - "127.0.0.1:18875:18875"
     environment:
       RELAY_AI: ${RELAY_AI:-local}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}

@@ -15,7 +15,7 @@ git --version
 python launch.py
 ```
 
-Open the generated `.data/open.html` in a browser. Alternatively go to [the local app](http://127.0.0.1:8765/) and paste one role key from `.data/access.json`. Use the role button to sign out. Press Ctrl+C in the terminal to stop the server. Set `RELAY_PORT` before running `launch.py` to use another port. Set `RELAY_DATA` to a fresh directory for a clean run.
+Open the generated `.data/open.html` in a browser. Alternatively go to [the local app](http://127.0.0.1:18875/) and paste one role key from `.data/access.json`. Use the role button to sign out. Press Ctrl+C in the terminal to stop the server. Set `RELAY_PORT` before running `launch.py` to use another port. Set `RELAY_DATA` to a fresh directory for a clean run.
 
 Only use synthetic data. Anyone who can read the private launch page or access file can act as any demo identity. Never include these files in a submission. The server does not serve the data directory.
 

@@ -9,6 +9,6 @@ RUN mkdir /data && chown relay:relay /data
 USER relay
 ENV RELAY_HOST=0.0.0.0 RELAY_DATA=/data PYTHONDONTWRITEBYTECODE=1
 VOLUME ["/data"]
-EXPOSE 8765
-HEALTHCHECK CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=3)"
+EXPOSE 18875
+HEALTHCHECK CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18875/health', timeout=3)"
 CMD ["python","server.py"]

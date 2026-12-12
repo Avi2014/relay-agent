@@ -8,7 +8,7 @@ from agent import ROLES
 
 def portal():
     db = Store(os.getenv("RELAY_DATA", ".data"))
-    port = int(os.getenv("RELAY_PORT", "8765"))
+    port = int(os.getenv("RELAY_PORT", "18875"))
     links = "".join(
         f'<a target="_blank" rel="noreferrer" href="http://127.0.0.1:{port}/#access={token}">'
         f'<strong>{name}</strong> &nbsp; {ROLES[name]}</a>' for name, token in db.keys.items())

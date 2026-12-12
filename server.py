@@ -100,7 +100,7 @@ if __name__ == "__main__":
     enabled = os.getenv("RELAY_AI") == "gemini" and bool(os.getenv("GEMINI_API_KEY"))
     db = Store(os.getenv("RELAY_DATA", ".data"), enabled)
     host = os.getenv("RELAY_HOST", "127.0.0.1")
-    port = int(os.getenv("RELAY_PORT", "8765"))
+    port = int(os.getenv("RELAY_PORT", "18875"))
     server = ThreadingHTTPServer((host, port), Handler)
     server.db = db
     db.tick()
