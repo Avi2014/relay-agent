@@ -56,7 +56,7 @@ def extract(line, suggested, pending):
 def gap(facts, keys):
     # Select the highest-impact missing fact for this specific case.
     weights = {"problem": 6, "users": 5, "metric": 4, "scope": 3, "dependency": 2}
-    if "users" in facts:
+    if "users" in facts and "metric" in facts:
         weights["scope"] += 2
     if "scope" in facts:
         weights["dependency"] += 3
@@ -65,14 +65,18 @@ def gap(facts, keys):
 
 def draft(case):
     f = case["facts"]
+    cohort = f["users"]
+    subject = re.match(r"(.+?\b(?:agents|managers|supervisors|analysts|collectors|operators|reps|staff))\b", cohort, re.I)
+    if subject:
+        cohort = subject[1]
     return {
-        "Request": case["title"], "Affected users": f["users"], "Problem and impact": f["problem"],
+        "Request": case["title"], "Affected users": cohort, "Problem and impact": f["problem"],
         "Proposed scope": f["scope"], "Existing capabilities and dependencies": f["dependency"],
         "Success metric": f["metric"],
         "Alternatives to compare": "Try a manual process change or a template first. Compare both "
             "with the proposed pilot using the same cohort and metric.",
         "Acceptance criteria": [
-            f"Given access to {f['dependency']}, a member of {f['users']} can complete: {f['scope']}",
+            f"Verify the requested workflow with {cohort} using {f['dependency']}. Test this behavior: {f['scope']}",
             "When a dependency is unavailable, show a recoverable error and retain entered work.",
             "Verify the pilot against the agreed target: " + f["metric"],
         ],

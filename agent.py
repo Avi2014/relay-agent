@@ -58,7 +58,7 @@ def clarify(c, key, question=None):
 def classify(c, label, reason):
     old = c["label"]
     c.update(label=label, reason=reason)
-    if old != label or not c["stats"]:
+    if old != label or not any(e["kind"] == "decision" for e in c["events"]):
         event(c, "Relay", "decision", f"{old} → {label}. {reason}")
 
 

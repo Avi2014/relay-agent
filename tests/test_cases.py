@@ -48,6 +48,8 @@ class Cases(unittest.TestCase):
         self.assertFalse(r["base"]["pass"])
         self.assertEqual((r["api"]["total"], r["api"]["ledger"]), (650, 500))
         self.assertTrue(r["ready"])
+        self.assertEqual(sum(line.startswith("+QUERY") for line in r["diff"].splitlines()), 1)
+        self.assertLess(len(r["diff"].splitlines()), 12)
         with self.assertRaises(PermissionError):
             self.act("merge")
         self.assertEqual(self.act("merge", who="Dev")["status"], "Validate")
@@ -70,6 +72,13 @@ class Cases(unittest.TestCase):
         self.act("complete", "Pilot checked", "Dev")
         self.assertEqual(self.case()["tickets"][1]["status"], "Open")
         self.assertEqual(self.act("complete", "Metric met", "Dev")["status"], "Validate")
+
+    def test_post_call_work_is_not_a_dialer_failing(self):
+        self.act("create", PRODUCT)
+        c = self.act("reply", "Collections agents spend five minutes typing notes after every call.")
+        self.assertEqual(c["pending"], "metric")
+        self.assertEqual(c["label"], "Enhancement")
+        self.assertNotIn("dialer", c)
 
     def test_03_reclassify_policy(self):
         self.assertEqual(self.act("create", CALL)["label"], "Bug")

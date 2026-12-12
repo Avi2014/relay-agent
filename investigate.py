@@ -53,13 +53,15 @@ def investigate(root, region):
     for query, hypothesis in [(POSTED, "Exclude pending and void entries"),
                               (DISTINCT, "Check if distinct amounts remove replayed events")]:
         changed = original.replace('QUERY = "' + service.QUERY + '"', 'QUERY = "' + query + '"')
-        path.write_text(changed, encoding="utf-8")
+        # Keep the review focused on the SQL change even on Windows checkouts.
+        newline = "\r\n" if b"\r\n" in path.read_bytes() else "\n"
+        path.write_text(changed, encoding="utf-8", newline=newline)
         run = checks(repo, region)
         result["attempts"].append({"hypothesis": hypothesis, "query": query, **run})
         if run["pass"]:
             git(repo, "commit", "-am", hypothesis)
             result.update(ready=True, head=git(repo, "rev-parse", "HEAD"),
-                          diff=git(repo, "diff", "main...HEAD"),
+                          diff=git(repo, "diff", "-U1", "main...HEAD"),
                           finding="Unfiltered rows inflated the total. Scoped checks pass. "
                                   "South replay handling remains outside this review.")
             break

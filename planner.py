@@ -78,7 +78,7 @@ def plan(history, facts, related, corrections, use_model):
     text = (report + " " + line).lower()
     tool = "clarify"
     if re.search(r"\b(call|calls|calling|dialer|dial)\b", text) and re.search(
-            r"\b(block\w*|allow\w*|after|prevent\w*|unable|cannot|can't|restricted)\b", text):
+            r"\b(block\w*|not allow\w*|disallow\w*|after\s+\d{1,2}|prevent\w*|unable|cannot|can't|restricted)\b", text):
         tool = "dialer"
     elif re.search(r"collection|settlement|ledger|payment total", text) and re.search(
             r"wrong|incorrect|discrep|mismatch|different|not match|off\b|inaccurate|double|total", text):
