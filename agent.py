@@ -8,7 +8,7 @@ import time
 import investigate
 from sandbox import collections_app as service
 from planner import BUG, NEW, ENH, OPS, DUP, UNKNOWN, plan, similarity
-from product import PRODUCT, QUESTIONS, extract, gap, draft, tickets
+from product import PRODUCT, QUESTIONS, gather, gap, draft, tickets, usable
 
 ROLES = {"Alex": "requester", "Mira": "stakeholder", "Sam": "stakeholder", "Dev": "engineer"}
 OWNERS = {"Review fix": "engineer", "Escalated": "engineer", "In delivery": "engineer",
@@ -162,12 +162,9 @@ def intake(c, who, text, prior, root, use_model=False):
     if proposal["tool"] in ("collections", "dialer") and not c.get("correction"):
         c["route"] = proposal["tool"]
         classify(c, BUG, "Reported behavior differs from expectations. Check the sandbox before assigning blame.")
-    incoming = extract(text, proposal["facts"], c["pending"])
-    for key, value in incoming.items():
-        if key not in c["facts"]:
-            c["facts"][key] = value
-        elif c["facts"][key] != value and key == c["pending"]:
-            event(c, "Relay", "warning", "Prior evidence preserved. Use an explicit amendment.")
+    refined = gather(c, text, proposal["facts"], c["pending"])
+    if refined:
+        event(c, "Relay", "evidence", "Requester clarified " + ", ".join(refined) + ".")
     if c["related"] and len(history) == 1:
         match = c["related"][0]
         if match["match"] >= .85 and match["status"] != "Closed":
@@ -178,6 +175,29 @@ def intake(c, who, text, prior, root, use_model=False):
     next_step(c, root, proposal)
     c["stats"].append(dict(engine=proposal["engine"], tokens=proposal["tokens"],
                            ms=round((time.perf_counter()-start)*1000)))
+
+
+def rebuild_unapproved(c):
+    """Replay requester evidence locally. Never mutate an agreed or disputed document."""
+    if (c["status"] != "Approval needed" or c["approved"] or c["conflict"] or c["tickets"]
+            or c["label"] not in (NEW, ENH) or len(c["versions"]) != 1
+            or c["versions"][0]["approved"] or any(e["kind"] in ("amend", "retain", "accept")
+                                                  for e in c["events"])):
+        raise ValueError("Only an untouched, unapproved first draft can be rebuilt.")
+    replay = {"facts": {}}
+    for e in c["events"]:
+        if e["actor"] == c["requester"] and e["kind"] == "message":
+            gather(replay, e["text"], {}, None)
+    if gap(replay["facts"], PRODUCT):
+        raise ValueError("Recorded messages alone cannot support a complete draft.")
+    changed = [k for k in PRODUCT if c["facts"].get(k) != replay["facts"][k]]
+    if not changed:
+        raise ValueError("No evidence changes.")
+    c["facts"].update({k: replay["facts"][k] for k in PRODUCT})
+    c["fact_sources"] = replay["fact_sources"]
+    event(c, "Relay", "evidence", "Rebuilt from the original requester messages locally. "
+          "Preserved v1 and corrected " + ", ".join(changed) + ".")
+    next_step(c, None)
 
 
 def permissions(c, who):
@@ -245,8 +265,8 @@ def apply(c, who, action, text, field, prior, root, use_model=False):
         c["tickets"] = tickets(c)
         move(c, "In delivery", "Approved. Engineering can start ticket 1. Measurement depends on it.")
     elif action == "amend":
-        if field not in PRODUCT or field not in c["facts"] or (field == "metric" and not re.search(r"\d", text)):
-            raise ValueError("Choose a recorded field. A metric requires a number.")
+        if field not in PRODUCT or field not in c["facts"] or not usable(field, text):
+            raise ValueError("Choose a recorded field and a specific value. A metric requires a number.")
         c["conflict"] = dict(by=who, field=field, old=c["facts"][field], new=text, previous=c["status"],
                              pending=c["pending"])
         move(c, "Conflict", f"Proposed change to {field}. Delivery paused for independent review.")
@@ -255,6 +275,7 @@ def apply(c, who, action, text, field, prior, root, use_model=False):
         c["conflict"] = None
         if action == "accept":
             c["facts"][change["field"]] = change["new"]
+            c.setdefault("fact_sources", {})[change["field"]] = "stakeholder"
             c["approved"] = None
             if c["tickets"]:
                 c["versions"][-1]["superseded_tickets"] = c["tickets"]

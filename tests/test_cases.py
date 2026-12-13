@@ -80,6 +80,51 @@ class Cases(unittest.TestCase):
         self.assertEqual(c["label"], "Enhancement")
         self.assertNotIn("dialer", c)
 
+    def test_discovery_survives_weak_quotes_and_final_model_fallback(self):
+        self.db.use_model = True
+        observation = ("Collections agents spend five minutes typing notes after every customer call. "
+                       "This delays their next call and reduces the number of customers they can contact each day.")
+        fields = ("Users: Collections agents handling customer calls\n\n"
+                  "Scope: Generate editable AI-powered call summaries that agents must review and approve before saving.\n"
+                  "Metric: Reduce median post-call documentation time from 5 minutes to 3 minutes within four weeks.\n"
+                  "Dependency: Read-only access to existing CRM call transcripts with customer consent.")
+        weak = dict(label="New feature", reason="Pilot", tool="product", question="",
+                    facts={"scope": "AI", "users": "agent", "problem": "improve agent productivity"})
+        partial = dict(weak, facts={"dependency": "This delays their next call"})
+        with patch.object(planner, "provider", side_effect=[(weak, 280), (partial, 379), ValueError()]):
+            self.assertEqual(self.act("create", PRODUCT)["pending"], "problem")
+            c = self.act("reply", observation)
+            self.assertNotIn("dependency", c["facts"])
+            c = self.act("reply", fields)
+        self.assertEqual(c["stats"][-1]["engine"], "Local retrieval")
+        self.assertEqual(c["prd"]["Problem and impact"], observation)
+        self.assertEqual(c["prd"]["Affected users"], "Collections agents handling customer calls")
+        self.assertIn("read-only", c["prd"]["Acceptance criteria"][0])
+        self.assertIn("consent", c["facts"]["dependency"])
+        self.assertIn("editable", c["facts"]["scope"])
+        self.assertEqual(c["tickets"], [])
+        approved = self.act("approve", who="Mira")
+        self.assertEqual(approved["tickets"][0]["details"], c["facts"]["scope"])
+        with self.assertRaises(ValueError):
+            agent.rebuild_unapproved(approved)
+
+    def test_replay_preserves_original_draft_and_refuses_repeat(self):
+        self.act("create", PRODUCT)
+        c = self.act("reply", DETAILS)
+        c["facts"]["scope"] = "AI"
+        c["prd"]["Proposed scope"] = "AI"
+        c["versions"][0]["prd"]["Proposed scope"] = "AI"
+        first = json.dumps(c["versions"][0])
+        agent.rebuild_unapproved(c)
+        self.assertEqual(json.dumps(c["versions"][0]), first)
+        self.assertEqual(c["prd"]["Proposed scope"], "Draft editable notes for human review")
+        self.assertEqual(c["status"], "Approval needed")
+        self.assertEqual(len(c["versions"]), 2)
+        self.assertIsNone(c["approved"])
+        self.assertFalse(c["tickets"])
+        with self.assertRaises(ValueError):
+            agent.rebuild_unapproved(c)
+
     def test_03_reclassify_policy(self):
         self.assertEqual(self.act("create", CALL)["label"], "Bug")
         c = self.act("reply", "North")

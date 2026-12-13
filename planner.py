@@ -118,7 +118,10 @@ def provider(history, facts, related):
               ", each value an exact quote from the newest user message), missing (one of the "
               "same field names, or null) and question (one contextual question about that missing "
               "fact). Product needs users, problem, scope, metric and dependency. Bugs need context, "
-              "actual and expected. Never invent metrics, rules or approval.")
+              "actual and expected. A goal is not an observed problem. Generic AI alone is "
+              "not a scope. Delays are impacts. Dependencies are required systems, data or permissions. "
+              "When complete set missing to null, question to an empty string and keep the same tool. "
+              "Never invent metrics, rules or approval.")
     body = {"systemInstruction": {"parts": [{"text": policy}]},
             "contents": [{"role": "user", "parts": [{"text": json.dumps(
                 {"history": history[-8:], "known": facts, "related": related})}]}],
@@ -159,6 +162,8 @@ def plan(history, facts, related, corrections, use_model):
             if (reply["label"] not in EXAMPLES and reply["label"] != UNKNOWN) or (
                     reply["tool"] not in ("collections", "dialer", "product", "clarify")):
                 raise ValueError("Unsupported decision")
+            if reply.get("missing") is None and reply.get("question") is None:
+                reply["question"] = ""
             if not all(isinstance(reply[k], str) for k in ("reason", "question")):
                 raise ValueError("Malformed response")
             quotes = {k: v for k, v in reply["facts"].items()

@@ -114,8 +114,9 @@ function detail(c){
     <div><section class="box stack"><h3>Decision summary</h3><p>${esc(c.reason)}</p>
     <div class="item"><span class="eyebrow">Known facts</span>${Object.keys(c.facts).length?pairs(c.facts):'<p class="muted">Awaiting context</p>'}</div></section>
     ${c.related.length?`<section class="box stack"><h3>Related cases</h3>${c.related.map(p=>`<button data-id="${p.id}">#${p.id} · ${esc(p.title)}</button>`).join('')}</section>`:''}
-    <section class="box stack"><h3>Trace</h3>${pairs({'Planner':c.stats.at(-1)?.engine,'Last turn':c.stats.at(-1)?.ms+' ms',
-      'Reported model tokens':c.stats.reduce((n,s)=>n+s.tokens,0),'Follow-up':['Closed','Watching'].includes(c.status)?'—':new Date(c.due*1000).toLocaleString()})}
+    <section class="box stack"><h3>Trace</h3>${pairs({'Last turn planner':c.stats.at(-1)?.engine,'Last turn':c.stats.at(-1)?.ms+' ms',
+      'Reported tokens across all turns':c.stats.reduce((n,s)=>n+s.tokens,0),'Follow-up':['Closed','Watching'].includes(c.status)?'—':new Date(c.due*1000).toLocaleString()})}
+      <details><summary>Turn history</summary>${c.stats.map((s,i)=>`<p class="muted">${i+1}. ${esc(s.engine)} · ${s.ms} ms · ${s.tokens} tokens</p>`).join('')}</details>
       <button id="export">Download case JSON</button></section></div></div>`;
 }
 function render(){
