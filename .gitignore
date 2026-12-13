@@ -8,3 +8,5 @@ __pycache__/
 .venv/
 *.log
 evaluation/live.json
+evaluation/live-resumed.json
+evaluation/live-resumed.tmp

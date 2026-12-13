@@ -50,11 +50,13 @@ The default offline planner uses a small TF-IDF example index, context extractio
 
 The default is `gemini-3.1-flash-lite`. [Google's availability notice](https://ai.google.dev/gemini-api/docs/deprecations) restricts the older 2.5 Flash-Lite to projects with prior usage. Choose a compatible model by setting `RELAY_MODEL`. The server sends up to eight recent case messages, known facts and related case summaries to Google's [generateContent API](https://ai.google.dev/api/generate-content). Review [Google's pricing and data-use table](https://ai.google.dev/gemini-api/docs/pricing) before enabling. The free tier can use submitted content for product improvement. Availability, quotas and account billing are external to Relay.
 
-The standard launcher runs locally by default. The live launcher stops if verification fails. A timeout, unsupported label or malformed response records a warning and falls back to the local planner. Check **Trace** for the actual last-turn engine. A live user walkthrough confirmed Gemini responses and an instance of fallback. Trace shows the last turn planner and cumulative tokens, with per-turn details. The automated tests simulate provider responses. A standalone live benchmark has not been recorded.
+The standard launcher runs locally by default. The live launcher stops if verification fails. A timeout, unsupported label or malformed response records a warning and falls back to the local planner. Check **Trace** for the actual last-turn engine and token totals. The automated tests simulate provider responses. The [first live benchmark](docs/EVALUATION.md#live-classification-benchmark) recorded 17 Gemini responses and three local fallbacks.
 
 ## Verification
 
 See [the walkthrough results](evaluation/walkthrough.md) for the four saved cases covering all five scenarios. On Windows, double-click `evaluate-live.cmd` for the optional 20-report Gemini benchmark. The launcher asks before sending any reports and uses the private key prompt unless an environment key is already set.
+
+If a local run has missing provider responses, check your available quota and run `resume-live.cmd` or `python tools/resume_live.py`. It skips all previously served rows, including mistakes, and stops at the first new fallback. It checkpoints a combined score in `evaluation/live-resumed.json` while preserving `evaluation/live.json`. The published first run is kept separately.
 
 ```sh
 python -m unittest discover -v

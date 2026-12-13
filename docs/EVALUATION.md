@@ -4,7 +4,7 @@
 
 **Rationale.** Classification and workflow correctness answer different questions. An intent label can be wrong even when the downstream policy safely recovers. A safe escalation can be the correct outcome.
 
-**Results.** These are local Windows and Linux container results with no provider key. See [Windows tests](../evaluation/tests.txt), [container tests](../evaluation/docker.txt) and [all labeled predictions](../evaluation/offline.json).
+**Offline results.** These are local Windows and Linux container results with no provider key. See [Windows tests](../evaluation/tests.txt), [container tests](../evaluation/docker.txt) and [all labeled predictions](../evaluation/offline.json).
 
 | Check | Observation | Interpretation |
 | --- | --- | --- |
@@ -17,6 +17,22 @@
 | Browser run | Five scenarios, 17 captioned captures, no observed page errors | Separate role keys, real local server, temporary store, desktop Chrome and a 390 px width check |
 
 The fixed probe set is small and shares vocabulary with the examples. It provides a reproducible diagnostic and cannot establish production accuracy. Duplicate detection is evaluated separately because it depends on previous cases. A model score does not measure the quality of generated PRDs.
+
+### Live classification benchmark
+
+On 13 December 2026 the [first live run](../evaluation/first-live.json) attempted the same 20 synthetic reports with Gemini 3.1 Flash-Lite. The results describe the planner with its routing rules, not a standalone language model. The application returned 16 correct labels out of 20 (80%). Of the 17 requests served through Gemini, 13 were correct (76.47%). Three requests returned HTTP 429, leaving provider coverage at 85%. The log cannot distinguish the specific limit reached.
+
+| Expected category | Correct on provider-served rows | Correct on fallback rows |
+| --- | --- | --- |
+| Bug | 5/5 | — |
+| New feature | 4/4 | — |
+| Enhancement | 3/4 | — |
+| Operations | 0/3 | — |
+| Unclear | 1/1 | 3/3 |
+
+The four errors were all classified as Unclear. They concerned reducing queue time, resetting account settings, enabling team access and configuring an analyst role. The planner should distinguish a recognizable intent with missing execution details from an unknown intent. All three fallbacks were genuinely ambiguous reports. Excluding them changes the category mix, so the provider score cannot be compared directly with the 20-row offline result.
+
+The run recorded 5,951 tokens. Median end-to-end planner latency was 1,106 ms across all rows and 1,150 ms on provider-served rows. The 95th percentile across all rows was 1,654 ms. A later retry would be a combined result, separate from this first attempt.
 
 ## 2. Errors and recovery
 
@@ -53,7 +69,7 @@ The first draft kept an early technology suggestion as the scope and misread a b
 | Memory and reliability | Linked case validation, restart, reminder, stale revision, audit consistency, corrected example retrieval |
 | AI and transport | Timeout, malformed response, wrong route, non-repeating model question, missing API key for an authenticated HTTP request |
 
-For a live model comparison, run `python evaluate.py --live` with a free-tier project key. The output includes each engine, warning, token count, latency and prediction. The live report computes provider-only accuracy separately, returns null when there are no valid responses, and exits with an error if any probe fell back locally. Do not attribute a fallback success to Gemini. No live score is reported here.
+For a fresh comparison, run `python evaluate.py --live` with a free-tier project key. The live report computes provider-served accuracy separately, returns null when there are no valid responses, and exits with an error if any probe fell back locally. To retry only missing rows from a local run use `python tools/resume_live.py`.
 
 ## 4. Known limitations and unfinished work
 
@@ -62,7 +78,7 @@ For a live model comparison, run `python evaluate.py --live` with a free-tier pr
 - **Learning.** Prior cases and explicit corrections influence retrieval. Free-text feedback is stored without retraining. Existing documentation is represented by the sandbox policy and recorded PRDs. No general document ingestion, semantic search service, enterprise connector or model fine-tuning is included.
 - **Authority and delivery.** The role chooser is for one trusted local evaluator. Local keys have no expiry. This is not a public multi-tenant deployment. There is no SSO, external ticket tracker, hosted GitHub pull request, email delivery, production rollout or automatic verification of manually entered business outcomes.
 - **Reliability.** The SQLite writer is held during planner and Git calls. A crash can leave an orphaned sandbox directory because filesystem operations are outside the database transaction. The worker runs only while the server is active and catches up when restarted. The case list reads all snapshots. No load or retention testing was performed.
-- **Verification boundary.** Docker was verified locally from the dedicated source ZIP using a temporary WSL engine. In a container with external networking disabled, the requester received HTTP 403 for a merge, the engineer merged a reviewed repair and the server returned saved validation evidence after restart. This tests a restart of the same container. Compose deployment, [AWS CodeBuild](AWS.md), live Gemini response quality, account quotas and provider latency remain unverified.
+- **Verification boundary.** Docker was verified locally from the dedicated source ZIP using a temporary WSL engine. In a container with external networking disabled, the requester received HTTP 403 for a merge, the engineer merged a reviewed repair and the server returned saved validation evidence after restart. This tests a restart of the same container. Compose deployment, [AWS CodeBuild](AWS.md) and complete live provider coverage remain unverified.
 
 ## 5. Next experiments
 
