@@ -1,0 +1,251 @@
+{
+  "original_sha256": "a0dfd6843afbbed3cd743161744665450f0f3b1b65b3f101e0e862e20096e3ee",
+  "model": "gemini-3.1-flash-lite",
+  "rows": [
+    {
+      "report": "Dashboard has incorrect totals for our team",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1150.2,
+      "tokens": 353,
+      "warning": null
+    },
+    {
+      "report": "Payments doubled on the statement",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1062.29,
+      "tokens": 367,
+      "warning": null
+    },
+    {
+      "report": "Customers never receive the login code",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1019.84,
+      "tokens": 362,
+      "warning": null
+    },
+    {
+      "report": "My app freezes every morning",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1298.01,
+      "tokens": 347,
+      "warning": null
+    },
+    {
+      "report": "Nothing happens when I press save",
+      "expected": "Bug",
+      "predicted": "Bug",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 993.82,
+      "tokens": 360,
+      "warning": null
+    },
+    {
+      "report": "Build an export option for weekly data",
+      "expected": "New feature",
+      "predicted": "New feature",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1465.29,
+      "tokens": 348,
+      "warning": null
+    },
+    {
+      "report": "We want the ability to download invoices",
+      "expected": "New feature",
+      "predicted": "New feature",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1365.53,
+      "tokens": 351,
+      "warning": null
+    },
+    {
+      "report": "Introduce a summary for each customer",
+      "expected": "New feature",
+      "predicted": "New feature",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 895.76,
+      "tokens": 344,
+      "warning": null
+    },
+    {
+      "report": "Could we have a calendar?",
+      "expected": "New feature",
+      "predicted": "New feature",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1224.39,
+      "tokens": 356,
+      "warning": null
+    },
+    {
+      "report": "Reduce the time spent on the existing queue",
+      "expected": "Enhancement",
+      "predicted": "Unclear",
+      "match": false,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1286.23,
+      "tokens": 355,
+      "warning": null
+    },
+    {
+      "report": "Improve our search filter",
+      "expected": "Enhancement",
+      "predicted": "Enhancement",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1149.9,
+      "tokens": 340,
+      "warning": null
+    },
+    {
+      "report": "Make the current dashboard faster",
+      "expected": "Enhancement",
+      "predicted": "Enhancement",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1654.45,
+      "tokens": 349,
+      "warning": null
+    },
+    {
+      "report": "Please enhance performance of the existing view",
+      "expected": "Enhancement",
+      "predicted": "Enhancement",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 2368.53,
+      "tokens": 339,
+      "warning": null
+    },
+    {
+      "report": "Reset my account settings",
+      "expected": "Operations",
+      "predicted": "Unclear",
+      "match": false,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1030.08,
+      "tokens": 349,
+      "warning": null
+    },
+    {
+      "report": "Enable access for my team",
+      "expected": "Operations",
+      "predicted": "Unclear",
+      "match": false,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1429.9,
+      "tokens": 342,
+      "warning": null
+    },
+    {
+      "report": "Configure a role for analysts",
+      "expected": "Operations",
+      "predicted": "Unclear",
+      "match": false,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 972.01,
+      "tokens": 349,
+      "warning": null
+    },
+    {
+      "report": "Please help",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 1488.71,
+      "tokens": 340,
+      "warning": null
+    },
+    {
+      "report": "Something seems odd",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 990.31,
+      "tokens": 340,
+      "warning": null
+    },
+    {
+      "report": "The widget",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 2089.85,
+      "tokens": 351,
+      "warning": null
+    },
+    {
+      "report": "I have a question",
+      "expected": "Unclear",
+      "predicted": "Unclear",
+      "match": true,
+      "engine": "gemini-3.1-flash-lite",
+      "ms": 7214.5,
+      "tokens": 344,
+      "warning": null
+    }
+  ],
+  "attempts": [
+    {
+      "number": 17,
+      "result": {
+        "report": "Please help",
+        "expected": "Unclear",
+        "predicted": "Unclear",
+        "match": true,
+        "engine": "gemini-3.1-flash-lite",
+        "ms": 1488.71,
+        "tokens": 340,
+        "warning": null
+      }
+    },
+    {
+      "number": 19,
+      "result": {
+        "report": "The widget",
+        "expected": "Unclear",
+        "predicted": "Unclear",
+        "match": true,
+        "engine": "gemini-3.1-flash-lite",
+        "ms": 2089.85,
+        "tokens": 351,
+        "warning": null
+      }
+    },
+    {
+      "number": 20,
+      "result": {
+        "report": "I have a question",
+        "expected": "Unclear",
+        "predicted": "Unclear",
+        "match": true,
+        "engine": "gemini-3.1-flash-lite",
+        "ms": 7214.5,
+        "tokens": 344,
+        "warning": null
+      }
+    }
+  ],
+  "provider_rows": 20,
+  "provider_correct": 16,
+  "provider_accuracy": 0.8,
+  "remaining": 0
+}

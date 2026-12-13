@@ -20,19 +20,23 @@ The fixed probe set is small and shares vocabulary with the examples. It provide
 
 ### Live classification benchmark
 
-On 13 December 2026 the [first live run](../evaluation/first-live.json) attempted the same 20 synthetic reports with Gemini 3.1 Flash-Lite. The results describe the planner with its routing rules, not a standalone language model. The application returned 16 correct labels out of 20 (80%). Of the 17 requests served through Gemini, 13 were correct (76.47%). Three requests returned HTTP 429, leaving provider coverage at 85%. The log cannot distinguish the specific limit reached.
+On 13 December 2026, Relay's planner with Gemini 3.1 Flash-Lite and local routing rules classified **16 of 20 reports correctly (80%)** across two runs. This measures the first classification for each synthetic report. It does not measure the model in isolation or whether a case reached a successful resolution.
 
-| Expected category | Correct on provider-served rows | Correct on fallback rows |
-| --- | --- | --- |
-| Bug | 5/5 | — |
-| New feature | 4/4 | — |
-| Enhancement | 3/4 | — |
-| Operations | 0/3 | — |
-| Unclear | 1/1 | 3/3 |
+The [first run](../evaluation/first-live.json) received 17 provider responses, of which 13 were correct (76.47%). Three requests returned HTTP 429. The local fallback classified all three correctly, giving the application 16/20. The log does not identify the specific rate limit.
 
-The four errors were all classified as Unclear. They concerned reducing queue time, resetting account settings, enabling team access and configuring an analyst role. The planner should distinguish a recognizable intent with missing execution details from an unknown intent. All three fallbacks were genuinely ambiguous reports. Excluding them changes the category mix, so the provider score cannot be compared directly with the 20-row offline result.
+The [combined report](../evaluation/combined-live.json) retains all 17 original provider responses, including errors. Only reports 17, 19 and 20 were retried. Each received the expected Unclear label. Coverage rose from 85% to 100% and application accuracy stayed at 80%. Run `python tools/verify_benchmark.py` to check the original file digest, retry history and scores without an API key.
 
-The run recorded 5,951 tokens. Median end-to-end planner latency was 1,106 ms across all rows and 1,150 ms on provider-served rows. The 95th percentile across all rows was 1,654 ms. A later retry would be a combined result, separate from this first attempt.
+| Expected category | First provider responses | Retried responses | Combined correct |
+| --- | --- | --- | --- |
+| Bug | 5/5 | — | 5/5 |
+| New feature | 4/4 | — | 4/4 |
+| Enhancement | 3/4 | — | 3/4 |
+| Operations | 0/3 | — | 0/3 |
+| Unclear | 1/1 | 3/3 | 4/4 |
+
+The four errors all received the Unclear label. They concerned reducing queue time, resetting account settings, enabling team access and configuring an analyst role. The next experiment should test whether the planner can recognize an operations request while asking for missing execution details. For example, “Enable access for my team” should prompt a question about the resource and permissions before anyone grants access.
+
+The first run recorded 5,951 tokens, a median planner latency of 1,106 ms and a p95 of 1,654 ms. Across the 20 successful provider responses, Relay recorded 6,986 tokens, a median of 1,255 ms and a p95 of 2,369 ms. These per-call measurements exclude time between retries. The slowest response took 7,215 ms.
 
 ## 2. Errors and recovery
 
@@ -78,7 +82,7 @@ For a fresh comparison, run `python evaluate.py --live` with a free-tier project
 - **Learning.** Prior cases and explicit corrections influence retrieval. Free-text feedback is stored without retraining. Existing documentation is represented by the sandbox policy and recorded PRDs. No general document ingestion, semantic search service, enterprise connector or model fine-tuning is included.
 - **Authority and delivery.** The role chooser is for one trusted local evaluator. Local keys have no expiry. This is not a public multi-tenant deployment. There is no SSO, external ticket tracker, hosted GitHub pull request, email delivery, production rollout or automatic verification of manually entered business outcomes.
 - **Reliability.** The SQLite writer is held during planner and Git calls. A crash can leave an orphaned sandbox directory because filesystem operations are outside the database transaction. The worker runs only while the server is active and catches up when restarted. The case list reads all snapshots. No load or retention testing was performed.
-- **Verification boundary.** Docker was verified locally from the dedicated source ZIP using a temporary WSL engine. In a container with external networking disabled, the requester received HTTP 403 for a merge, the engineer merged a reviewed repair and the server returned saved validation evidence after restart. This tests a restart of the same container. Compose deployment, [AWS CodeBuild](AWS.md) and complete live provider coverage remain unverified.
+- **Verification boundary.** Docker was verified locally from the dedicated source ZIP using a temporary WSL engine. In a container with external networking disabled, the requester received HTTP 403 for a merge, the engineer merged a reviewed repair and the server returned saved validation evidence after restart. This tests a restart of the same container. Compose deployment and [AWS CodeBuild](AWS.md) remain unverified. Live classification required a second run to complete all 20 reports.
 
 ## 5. Next experiments
 
