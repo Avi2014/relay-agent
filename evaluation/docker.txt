@@ -2,7 +2,7 @@ Relay container verification | 13 December 2026 IST
 Ubuntu 26.04 on WSL 2, Linux x86_64
 Docker client and server 29.10.2, Buildx 0.30.1
 Input: relay-codebuild.zip, 21 allowlisted files
-Source ZIP SHA256: 35582605598a22030bf51db2dd95a1f30387eabb59ca7020caeb506d467f7e21
+Source ZIP SHA256: 6d2edd8364991ae21ef7923a5c688043b117c1a16a89d07c6f2e770e4e6ee8d7
 Command: python3 tools/check_container.py --build-network host
 The temporary builder used host networking to install packages.
 Runtime: non-root, --network none, no published ports, synthetic data.
@@ -10,16 +10,18 @@ Exit code: 0
 
 Captured output from the end of the image build through the final test
 ----------------------------------------------------------------------
-#12 exporting manifest sha256:e0b6e0ac8ccce80e4b6cef3207302e2ae193d6fa6eef5f4c84786f7a3ec6ed86 0.0s done
-#12 exporting config sha256:1dc4864fa593fa5c91cfe93e6edfee56c8cfbbb001fbe469cd9db7594438d056 0.0s done
-#12 exporting attestation manifest sha256:a7189ba37a4f56c14cd672ef2710e7ad15365dd8d9fd7b99d13eefc2b31e8f96 0.0s done
-#12 exporting manifest list sha256:1bfaef45b76d99c34bfc0693ff146d0427b54c0e3e922fac10763fd8b5c97c8f
-#12 exporting manifest list sha256:1bfaef45b76d99c34bfc0693ff146d0427b54c0e3e922fac10763fd8b5c97c8f 0.0s done
-#12 naming to docker.io/library/relay-test-d0a79c75424d:local done
-#12 unpacking to docker.io/library/relay-test-d0a79c75424d:local
-#12 unpacking to docker.io/library/relay-test-d0a79c75424d:local 0.9s done
-#12 DONE 6.2s
-a41a4d5f54ee597ea12d10dd9d884a3094a7f4bf543253a5acd253da83e04812
+#12 exporting layers
+#12 exporting layers 5.6s done
+#12 exporting manifest sha256:cff4102cc31353bb00672257938142a371dd97560c98c349dfae4e12f7cc7a5d 0.0s done
+#12 exporting config sha256:a9591b8e755341f7d04a045a6bb84050c4c0284e1162dd4d20b781a5718af042 0.0s done
+#12 exporting attestation manifest sha256:9716e7d0cd899bb2403ed2be9580c266bdbd8e6e11b46618a238b3ca911f2a06
+#12 exporting attestation manifest sha256:9716e7d0cd899bb2403ed2be9580c266bdbd8e6e11b46618a238b3ca911f2a06 0.1s done
+#12 exporting manifest list sha256:a88602945945dba9da8f3ee4d4de87dd29940f46b42834877b4e278248cc1900 0.1s done
+#12 naming to docker.io/library/relay-test-46f91d573418:local done
+#12 unpacking to docker.io/library/relay-test-46f91d573418:local
+#12 unpacking to docker.io/library/relay-test-46f91d573418:local 1.3s done
+#12 DONE 7.4s
+b513cc402bab7dc44550f295d2854562de5e15734eeea0b6fd641d94389fcdaa
 Python 3.13.18
 git version 2.47.3
 test_01_repair_and_verify (test_cases.Cases.test_01_repair_and_verify) ... ok
@@ -27,17 +29,19 @@ test_02_gather_and_deliver (test_cases.Cases.test_02_gather_and_deliver) ... ok
 test_03_reclassify_policy (test_cases.Cases.test_03_reclassify_policy) ... ok
 test_04_versioned_conflict (test_cases.Cases.test_04_versioned_conflict) ... ok
 test_05_failure_restores_source (test_cases.Cases.test_05_failure_restores_source) ... ok
-test_api_auth_and_data (test_cases.Cases.test_api_auth_and_data) ... 127.0.0.1 - - [12/Dec/2026 22:15:55] "GET /api/cases HTTP/1.1" 401 -
-127.0.0.1 - - [12/Dec/2026 22:15:55] "GET /sandbox/collections/north HTTP/1.1" 200 -
+test_api_auth_and_data (test_cases.Cases.test_api_auth_and_data) ... 127.0.0.1 - - [13/Dec/2026 04:59:49] "GET /api/cases HTTP/1.1" 401 -
+127.0.0.1 - - [13/Dec/2026 04:59:49] "GET /sandbox/collections/north HTTP/1.1" 200 -
 ok
 test_audit_stale_and_recovery (test_cases.Cases.test_audit_stale_and_recovery) ... ok
 test_config_and_unexplained_call (test_cases.Cases.test_config_and_unexplained_call) ... ok
 test_conflicting_policy_escalates (test_cases.Cases.test_conflicting_policy_escalates) ... ok
 test_data_mismatch_no_patch (test_cases.Cases.test_data_mismatch_no_patch) ... ok
+test_discovery_survives_weak_quotes_and_final_model_fallback (test_cases.Cases.test_discovery_survives_weak_quotes_and_final_model_fallback) ... ok
 test_duplicate_and_follow_up (test_cases.Cases.test_duplicate_and_follow_up) ... ok
 test_generic_bug_context_and_correction (test_cases.Cases.test_generic_bug_context_and_correction) ... ok
 test_model_question_cannot_skip_gates_or_repeat (test_cases.Cases.test_model_question_cannot_skip_gates_or_repeat) ... ok
 test_post_call_work_is_not_a_dialer_failing (test_cases.Cases.test_post_call_work_is_not_a_dialer_failing) ... ok
+test_replay_preserves_original_draft_and_refuses_repeat (test_cases.Cases.test_replay_preserves_original_draft_and_refuses_repeat) ... ok
 test_timeout_and_invalid_model (test_cases.Cases.test_timeout_and_invalid_model) ... ok
 test_wrong_ai_and_untrusted_quote (test_cases.Cases.test_wrong_ai_and_untrusted_quote) ... ok
 test_empty_key_stops_before_network (test_live.LiveChecks.test_empty_key_stops_before_network) ... ok
@@ -47,14 +51,14 @@ test_key_prompt_does_not_export_or_print_the_key (test_live.LiveChecks.test_key_
 test_totals_export_does_not_start_a_repair (test_live.LiveChecks.test_totals_export_does_not_start_a_repair) ... ok
 
 ----------------------------------------------------------------------
-Ran 21 tests in 3.285s
+Ran 23 tests in 5.290s
 
 OK
 North repair, access checks and Git merge passed.
 Verified saved repair evidence.
-relay-test-d0a79c75424d
+relay-test-46f91d573418
 Verified saved repair evidence.
-relay-test-d0a79c75424d
-Untagged: relay-test-d0a79c75424d:local
-Deleted: sha256:1bfaef45b76d99c34bfc0693ff146d0427b54c0e3e922fac10763fd8b5c97c8f
+relay-test-46f91d573418
+Untagged: relay-test-46f91d573418:local
+Deleted: sha256:a88602945945dba9da8f3ee4d4de87dd29940f46b42834877b4e278248cc1900
 RELAY_CONTAINER_OK: health, authorization, Git repair and restart passed.

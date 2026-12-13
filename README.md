@@ -40,7 +40,7 @@ docker compose exec relay cat /data/access.json
 
 Use the local app link above with a printed key. Compose publishes only on loopback and persists the database, credentials and sandboxes in a named volume. `docker compose down` stops it.
 
-**Verified locally on WSL 2.** The Docker image built from the 21-file source ZIP passed all 21 tests, plus a live HTTP check of role permissions, Git repair and persistence after restart. [View the Docker test output](evaluation/docker.txt). The temporary builder lacked a network bridge, so the trusted build used `python3 tools/check_container.py --build-network host` to download packages. The running container used no external network. Compose and hosted AWS builds were not exercised.
+**Verified locally on WSL 2.** The Docker image built from the 21-file source ZIP passed all 23 tests, plus a live HTTP check of role permissions, Git repair and persistence after restart. [View the Docker test output](evaluation/docker.txt). The temporary builder lacked a network bridge, so the trusted build used `python3 tools/check_container.py --build-network host` to download packages. The running container used no external network. Compose and hosted AWS builds were not exercised.
 
 ## AI modes
 
@@ -50,7 +50,7 @@ The default offline planner uses a small TF-IDF example index, context extractio
 
 The default is `gemini-3.1-flash-lite`. [Google's availability notice](https://ai.google.dev/gemini-api/docs/deprecations) restricts the older 2.5 Flash-Lite to projects with prior usage. Choose a compatible model by setting `RELAY_MODEL`. The server sends up to eight recent case messages, known facts and related case summaries to Google's [generateContent API](https://ai.google.dev/api/generate-content). Review [Google's pricing and data-use table](https://ai.google.dev/gemini-api/docs/pricing) before enabling. The free tier can use submitted content for product improvement. Availability, quotas and account billing are external to Relay.
 
-The standard launcher runs locally by default. The live launcher stops if verification fails. A timeout, unsupported label or malformed response records a warning and falls back to the local planner. Check **Trace** for the actual last-turn engine. The integration was tested with simulated responses and failures. No live key was available for a provider run.
+The standard launcher runs locally by default. The live launcher stops if verification fails. A timeout, unsupported label or malformed response records a warning and falls back to the local planner. Check **Trace** for the actual last-turn engine. A live user walkthrough confirmed Gemini responses and an instance of fallback. Trace shows the last turn planner and cumulative tokens, with per-turn details. The automated tests simulate provider responses. A standalone live benchmark has not been recorded.
 
 ## Verification
 

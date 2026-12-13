@@ -38,7 +38,7 @@ The build role needs to read the source and write the logs. If denied, inspect t
 
 Choose **Create build project**, then **Start build** once. Wait for **Succeeded**. Download the build log from the private bucket's `logs` prefix and check for these results.
 
-- The same 21-test suite completes with `OK` on the build host and again inside the image.
+- The same 23-test suite completes with `OK` on the build host and again inside the image.
 - Both offline reports run. The current expected results are 20/20 and 24/25.
 - The image builds, a requester merge is denied, an engineer merge passes and saved evidence survives a container restart.
 - The final success marker is `RELAY_CONTAINER_OK: health, authorization, Git repair and restart passed.`

@@ -8,8 +8,8 @@
 
 | Check | Observation | Interpretation |
 | --- | --- | --- |
-| Workflow and integration tests | 21 passed, 0 failed in 6.943 s | Covers all five required scenarios and additional safeguards |
-| Docker on Ubuntu WSL 2 | Same 21 tests passed in 3.285 s | Python 3.13.18, Git 2.47.3. The non-root application also passed an HTTP repair and restart check |
+| Workflow and integration tests | 23 passed, 0 failed in 7.523 s | Covers all five required scenarios and additional safeguards |
+| Docker on Ubuntu WSL 2 | Same 23 tests passed in 5.290 s | Python 3.13.18, Git 2.47.3. The non-root application also passed an HTTP repair and restart check |
 | Offline intent probes | 20/20 after revision, 17/20 initially | The original set was used to guide improvements. See the [saved baseline](../evaluation/baseline.json) |
 | Additional probes | 24/25 correct, 96% | [Separate author-written set](../evaluation/challenge-results.json), frozen before revising the classifier |
 | Median offline planner latency | 0.475 ms median and 0.56 ms p95 | Original 20 probes. Planner call only, excludes HTTP, SQLite persistence and Git |
@@ -34,6 +34,12 @@ The first three rows below are historical errors. Explicit action, failure and i
 The remaining miss illustrates that lexical overlap with a call failure can outweigh improvement intent. Corrected examples are retrieved on future turns. The evaluation leaves the original example index unchanged.
 
 A separate browser run exposed a false dialer route for post-call note taking. The rule was narrowed and a regression test added. A simulated wrong provider response also attempts to route a calling restriction into a product request and invent evidence. The policy preserves the local evidence check, rejects unsupported quotes and logs the disagreement.
+
+### Live discovery regression
+
+In the productivity walkthrough, two Gemini turns produced 280 and 379 reported tokens. The third received 473 tokens before response validation failed with a ValueError. The application completed that turn locally. The combined 1,132 tokens quantify provider usage, not the number of successful responses. The underlying response was not logged, so the precise validation error remains unknown.
+
+The first draft kept an early technology suggestion as the scope and misread a business impact as a dependency. The defect was in the way the application retained initial guesses. It affected both live and local processing. The revised parser reads every supplied label independently, extracts complete problem statements alongside model quotes, and lets direct clarification replace inferred values during discovery. It preserves prior agreements. Replaying the requester messages locally produced a second unapproved version with the editable summary workflow, CRM consent dependency and measurable target. Two regression tests exercise the fallback path and revision safeguards. No live provider benchmark result is inferred from this session.
 
 ## 3. Test map
 

@@ -27,7 +27,7 @@ flowchart TD
 
 **Implementation.** `planner.plan` ranks intent and optionally asks Gemini for quoted facts, an intent, a tool suggestion and a missing field. `product.extract` accepts supported labels, recognized natural-language evidence and contextual replies. Exact substring checks constrain model-supplied values. Numeric targets require a digit. The local planner rejects a few common non-answers. It does not guarantee that a given number is a meaningful target.
 
-`agent.next_step` first checks tool-specific prerequisites. For example, a collections discrepancy needs a region, while a call needs a region and local hour. Contextual model questions can reorder eligible missing fields. Otherwise `product.gap` scores missing fields, with weights that change when scope or other facts are known. A report supplying everything at once can skip discovery. Recorded facts are retained. An amendment uses a separate review path.
+`agent.next_step` first checks tool-specific prerequisites. For example, a collections discrepancy needs a region, while a call needs a region and local hour. Contextual model questions can reorder eligible missing fields. Otherwise `product.gap` scores missing fields, with weights that change when scope or other facts are known. A report supplying everything at once can skip discovery. During discovery, a labeled requester clarification can refine an inferred value. It cannot replace stakeholder decisions. The application records which facts were refined. A draft can be rebuilt from original messages only before approval and before any amendment, with the original version retained. An amendment uses a separate review path.
 
 ## 3. Classification and revision
 
@@ -105,4 +105,5 @@ Authenticated requests use `Authorization: Bearer <local-role-key>`. All identit
 | Memory | Automatic retraining from every comment could absorb unverified advice | Retrieve prior work and explicit engineer corrections. Lexical matching can miss paraphrases |
 | Discovery | A fixed series of form questions repeats supplied information | Extract multiple fields, rank remaining gaps and permit bounded model questions. Ambiguous prose can still need explicit labels |
 | Regression found during testing | Treating every occurrence of “after” as a call restriction misrouted post-call work | Require a time or an actual restriction cue. Keep the discovered case as a regression test |
+| Live discovery failure | First-write-wins memory protected vague initial guesses and discarded clearer requester evidence | Track the source of facts, prefer explicit labels during discovery and retain the original draft during recovery |
 | Review readability | Default Windows newline conversion obscured the substantive patch | Preserve the checkout newline style and verify a compact SQL diff |
