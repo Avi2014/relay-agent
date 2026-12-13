@@ -10,7 +10,7 @@ Open [AWS Billing and Cost Management](https://console.aws.amazon.com/billing/ho
 
 ## 2. Prepare the private source
 
-1. Use the supplied **relay-codebuild.zip**. Do not upload the full project directory, Git bundle or submission ZIP. To recreate the build ZIP, run `python tools/package_build.py` from the project root. It uses an explicit list of 21 files.
+1. From the repository root, run `python tools/package_build.py`. It packages 21 selected files into `../relay-submission/relay-codebuild.zip` in a sibling directory. Upload only this generated archive. Keep the full project, Git bundle and case data on your computer.
 2. Select **US East (N. Virginia)** in [S3](https://console.aws.amazon.com/s3/home?region=us-east-1). Create a new general-purpose bucket with a globally unique name like `relay-check-<random-suffix>`. Leave Block all public access on, ACLs disabled, versioning off and default server-side encryption enabled.
 3. Upload the ZIP as one object at the bucket root. Keep it compressed. The ZIP contains `buildspec.yml` and `Dockerfile` directly at the root. No role files, credentials, history, video or customer records are included.
 

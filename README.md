@@ -15,7 +15,7 @@ git --version
 python launch.py
 ```
 
-Open the generated `.data/open.html` in a browser. Alternatively go to [the local app](http://127.0.0.1:18875/) and paste one role key from `.data/access.json`. Use the role button to sign out. Press Ctrl+C in the terminal to stop the server. Set `RELAY_PORT` before running `launch.py` to use another port. Set `RELAY_DATA` to a fresh directory for a clean run.
+Open the generated `.data/open.html` in a browser. Alternatively go to [the local app](http://127.0.0.1:18875/) and paste one role key from `.data/access.json`. Use the role button to sign out. Press Ctrl+C in the terminal to stop the server. Set `RELAY_PORT` before running `launch.py` to use another port. For a clean run, set `RELAY_DATA` to a new directory outside the repository and run `python launch.py --open`.
 
 Only use synthetic data. Anyone who can read the private launch page or access file can act as any demo identity. Never include these files in a submission. The server does not serve the data directory.
 
@@ -29,7 +29,7 @@ Switching tabs does not implicitly approve or refresh anything. Use **Refresh** 
 
 ## Container option
 
-For a private one-off image test, follow the [AWS CodeBuild guide](docs/AWS.md). Use only the dedicated relay-codebuild.zip from the submission folder. With a local Docker daemon you can instead run `python tools/check_container.py`. This performs the same container smoke test without publishing any ports.
+With a local Docker daemon, run `python tools/check_container.py` for a container smoke test without publishing any ports. The optional [AWS CodeBuild guide](docs/AWS.md) explains how to generate its own source ZIP. Running and testing Relay locally requires no AWS account.
 
 With Docker and the Compose plugin available, run the following from the root. Stop the native server first if using the same port.
 
@@ -73,7 +73,7 @@ The first command exercises the actual Git and SQLite workflows in temporary dir
 | PDF deliverable | Location |
 | --- | --- |
 | Deployable app and setup | `server.py`, `web/`, `launch.py`, `Dockerfile`, `compose.yaml` and this README |
-| Source with commit history | Local Git repository. Inspect with `git log --oneline --reverse` |
+| Source with commit history | [GitHub commits](https://github.com/Avi2014/relay-agent/commits/main/) or `git log --oneline --reverse` in a clone |
 | Architecture, design and decision log | [DESIGN.md](docs/DESIGN.md) |
 | Investigation sandbox | `sandbox/` and `investigate.py` |
 | Evaluation harness, cases and results | `tests/`, `evaluate.py`, [workflow output](evaluation/tests.txt), [probe results](evaluation/offline.json) |

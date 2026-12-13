@@ -1,12 +1,43 @@
+# Relay workspace, private role links and exported cases
+.data/
+access.json
+open.html
+review-????????/
+case-[0-9]*.json
+*.sqlite*
+*.db
+*.db-*
+
+# Local credentials and environment overrides
+.env*
+.aws/
+credentials.json
+secrets.json
+*.pem
+*.key
+
+# Live evaluation checkpoints. Curated first-live and combined-live stay tracked.
+/evaluation/live.json
+/evaluation/live-resumed.json
+/evaluation/live-resumed.tmp
+
+# Python, browser test tools and local outputs
 __pycache__/
 *.py[cod]
-.env*
-.data/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+node_modules/
 .tools/
 .recording/
-*.sqlite*
-.venv/
 *.log
-evaluation/live.json
-evaluation/live-resumed.json
-evaluation/live-resumed.tmp
+*.zip
+*.bundle
+
+# Editor and desktop metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
