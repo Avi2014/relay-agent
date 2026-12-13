@@ -54,6 +54,8 @@ The standard launcher runs locally by default. The live launcher stops if verifi
 
 ## Verification
 
+See [the walkthrough results](evaluation/walkthrough.md) for the four saved cases covering all five scenarios. On Windows, double-click `evaluate-live.cmd` for the optional 20-report Gemini benchmark. The launcher asks before sending any reports and uses the private key prompt unless an environment key is already set.
+
 ```sh
 python -m unittest discover -v
 python evaluate.py
