@@ -2,7 +2,9 @@
 
 A local product and engineering agent for the Autonomous AI Product & Engineering Agent assignment. Report an issue in plain English, inspect the evidence, and follow the work through review and requester validation.
 
-**[Watch the captioned demo](docs/demo.mp4)** · [Run all five scenarios](docs/DEMO.md) · [Design and decisions](docs/DESIGN.md) · [Evaluation and limitations](docs/EVALUATION.md)
+**[Watch the narrated project summary (3:47)](docs/summary.mp4)** · [Download the MP4](https://raw.githubusercontent.com/Avi2014/relay-agent/main/docs/summary.mp4)
+
+[Captioned demo](docs/demo.mp4) · [Run all five scenarios](docs/DEMO.md) · [Design and decisions](docs/DESIGN.md) · [Evaluation and limitations](docs/EVALUATION.md)
 
 ## Start locally
 
@@ -77,7 +79,7 @@ The first command exercises the actual Git and SQLite workflows in temporary dir
 | Architecture, design and decision log | [DESIGN.md](docs/DESIGN.md) |
 | Investigation sandbox | `sandbox/` and `investigate.py` |
 | Evaluation harness, cases and results | `tests/`, `evaluate.py`, [workflow output](evaluation/tests.txt), [probe results](evaluation/offline.json) |
-| Short demonstration | [Captioned MP4](docs/demo.mp4), [rehearsal guide](docs/DEMO.md) and `tools/demo.cjs` |
+| Short demonstration | [Narrated summary](docs/summary.mp4), [captioned walkthrough](docs/demo.mp4), [rehearsal guide](docs/DEMO.md) and `tools/demo.cjs` |
 | Limitations and unresolved problems | [EVALUATION.md](docs/EVALUATION.md) |
 
 All pull requests, tickets, reviews and reminders stay in this local demonstration. Git branches and test executions are real. No GitHub account, production service or external messaging channel is connected.
