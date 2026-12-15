@@ -16,6 +16,8 @@
 | External inference | 0 reported tokens during offline probes | Offline mode issues no provider requests |
 | Browser run | Five scenarios, 17 captioned captures, no observed page errors | Separate role keys, real local server, temporary store, desktop Chrome and a 390 px width check |
 
+To reproduce the [browser checks](../tools/demo.cjs), run `node tools/demo.cjs` from the repository root with Node.js, Playwright and Chrome installed. The harness starts a separate local server on port 18876, uses a temporary store and writes browser captures under the ignored `.recording/` directory.
+
 The fixed probe set is small and shares vocabulary with the examples. It provides a reproducible diagnostic and cannot establish production accuracy. Duplicate detection is evaluated separately because it depends on previous cases. A model score does not measure the quality of generated PRDs.
 
 ### Live classification benchmark
